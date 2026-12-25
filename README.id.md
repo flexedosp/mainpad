@@ -87,6 +87,9 @@ mainpad
 2. Buka **MainPad**, ketuk **Cari PC Otomatis** (atau masukkan IP PC secara manual).
 3. Ketuk **Edit Layout** di bar atas kapan saja untuk menggeser dan mengatur ukuran tombol.
 
+> **Kenapa Android meminta izin Lokasi / Perangkat Wi-Fi Sekitar?**  
+> MainPad **tidak pernah** melacak GPS atau lokasi Anda. Di Android 8–12, sistem Android mewajibkan izin Lokasi (`ACCESS_FINE_LOCATION`) semata-mata agar aplikasi bisa membaca nama Wi-Fi di sekitar untuk mendeteksi Hotspot `MainPad-*` dari PC. Jika izin ini Anda **Tolak**, MainPad tetap bisa menyambung normal lewat **Cari PC Otomatis** atau IP manual di Wi-Fi yang sama.
+
 ---
 
 ## Lisensi

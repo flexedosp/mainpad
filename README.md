@@ -87,6 +87,9 @@ mainpad
 2. Open **MainPad** and tap **Find PC Auto** (or enter the PC IP manually).
 3. Tap **Edit Layout** in the top bar anytime to drag and resize button groups.
 
+> **Why does Android ask for Location / Nearby Wi-Fi permission?**  
+> MainPad **never** tracks your GPS or physical location. On Android 8–12, Google requires Location permission (`ACCESS_FINE_LOCATION`) solely to scan nearby Wi-Fi names so MainPad can detect `MainPad-*` hotspots created by your PC. Even if you **Deny** this permission, MainPad still connects normally via **Find PC Auto** or manual IP on the same Wi-Fi.
+
 ---
 
 ## License
