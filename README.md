@@ -29,6 +29,9 @@
 
 **MainPad** is a cross-platform application that turns your Android phone into a native **Xbox 360 Controller** on your PC over **Wi-Fi**, a built-in **Mobile Hotspot**, or **USB Tethering**. Because it operates at the system driver level (**ViGEmBus** on Windows and **`/dev/uinput`** on Linux), MainPad works seamlessly with **Steam**, **Roblox**, **Xbox Game Pass**, and emulators without extra per-game configuration.
 
+### Name Philosophy
+**MainPad** blends Indonesian and English: **`Main`** means *"to play"* in Indonesian (*ayo main!*) as well as *"primary"* in English, while **`Pad`** refers to a *Gamepad*. Together, it represents a gamepad made to jump straight into play using the phone already in your hand.
+
 ---
 
 ## Key Features

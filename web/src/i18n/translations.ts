@@ -114,6 +114,11 @@ export const translations = {
         'Steam, Roblox & Game Lain: Buka game Anda dan langsung mainkan—efek getar (Rumble) akan otomatis diteruskan ke HP Anda.',
       ],
     },
+    philosophy: {
+      badge: 'Filosofi Nama',
+      title: 'Main + Pad',
+      desc: 'Perpaduan Bahasa Indonesia dan Inggris: "Main" berarti bermain (sekaligus utama), dan "Pad" adalah Gamepad—stik praktis untuk langsung main pakai HP di genggaman Anda.',
+    },
     footer: 'Dibuat oleh',
   },
   en: {
@@ -228,6 +233,11 @@ export const translations = {
         'Verify on Windows: Press Win + R, type joy.cpl to confirm Controller (Xbox 360 For Windows) is active.',
         'Steam, Roblox & More: Launch your game and play—vibration (Rumble) effects are forwarded straight to your phone.',
       ],
+    },
+    philosophy: {
+      badge: 'Name Philosophy',
+      title: 'Main + Pad',
+      desc: 'A blend of Indonesian and English: "Main" means to play in Indonesian (and primary in English), while "Pad" stands for Gamepad—made to jump straight into gaming with your phone.',
     },
     footer: 'Built by',
   },

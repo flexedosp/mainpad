@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import {
   Download,
+  Gamepad2,
   Globe,
   Laptop,
   Layers,
@@ -348,6 +349,19 @@ export default function App() {
                     </Reveal>
                   ))}
                 </div>
+              </div>
+            </Reveal>
+          </section>
+
+          <section className="container section philosophy-section">
+            <Reveal>
+              <div className="card philosophy-card">
+                <div className="section-badge">
+                  <Gamepad2 size={15} />
+                  {t.philosophy.badge}
+                </div>
+                <h3>{t.philosophy.title}</h3>
+                <p>{t.philosophy.desc}</p>
               </div>
             </Reveal>
           </section>
