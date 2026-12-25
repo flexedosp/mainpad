@@ -47,20 +47,31 @@
                         <ColumnDefinition Width="8" />
                         <ColumnDefinition Width="*" />
                     </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="8" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
 
-                    <Button Grid.Column="0" x:Name="PreviewGamepadButton" Content="Gambaran Gamepad"
+                    <Button Grid.Row="0" Grid.Column="0" x:Name="PreviewGamepadButton" Content="Gambaran Gamepad"
                             Click="PreviewGamepadButton_Click"
                             Padding="10,9" Background="#1F2937" Foreground="#60A5FA"
                             FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
 
-                    <Button Grid.Column="2" x:Name="AboutButton" Content="Tentang MainPad"
+                    <Button Grid.Row="0" Grid.Column="2" x:Name="AboutButton" Content="Tentang MainPad"
                             Click="AboutButton_Click"
                             Padding="10,9" Background="#1F2937" Foreground="#D1D5DB"
                             FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
 
-                    <Button Grid.Column="4" x:Name="LicenseButton" Content="Lisensi MIT"
+                    <Button Grid.Row="0" Grid.Column="4" x:Name="LicenseButton" Content="Lisensi MIT"
                             Click="LicenseButton_Click"
                             Padding="10,9" Background="#1F2937" Foreground="#34D399"
+                            FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
+
+                    <Button Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="5" x:Name="FirewallButton"
+                            Content="Buka Firewall (1x Admin untuk UDP 39515–39516)"
+                            Click="FirewallButton_Click"
+                            Padding="10,9" Background="#1E293B" Foreground="#FBBF24"
                             FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
                 </Grid>
             </StackPanel>

@@ -86,7 +86,8 @@ export const translations = {
       winTitle: '1. Instalasi di Windows',
       winDownload: 'Download MainPadSetup.exe',
       winSteps: [
-        'Jalankan MainPadSetup.exe lalu klik Install Sekarang. Installer otomatis memasang aplikasi, membuat shortcut Desktop/Start Menu, dan membuka Windows Firewall untuk port UDP 39515 & 39516.',
+        'Jalankan MainPadSetup.exe lalu klik Install Sekarang. Installer otomatis memasang aplikasi, membuat shortcut Desktop/Start Menu, dan membuka Windows Firewall permanen untuk port UDP 39515 & 39516 (Public & Private) sehingga tidak perlu Run as Administrator setiap kali main.',
+        'Jika memakai versi portabel atau HP gagal terdeteksi, buka Settings di MainPad Windows lalu klik tombol Buka Firewall (1x Admin untuk UDP 39515–39516) cukup sekali saja.',
         'Saat MainPad terbuka, cek kartu DRIVER XBOX (VIGEMBUS). Jika belum terpasang, klik Install ViGEmBus agar driver diunduh dan dipasang otomatis.',
         'Jika tidak ada jaringan Wi-Fi, klik Nyalakan Hotspot untuk membuat Wi-Fi bernama MainPad-<NamaPC> beserta password-nya.',
         'Berjalan di latar belakang: Menutup jendela (X) akan menyembunyikan MainPad ke System Tray. Klik kanan ikon tray lalu pilih Quit jika ingin keluar penuh.',
@@ -206,7 +207,8 @@ export const translations = {
       winTitle: '1. Installing on Windows',
       winDownload: 'Download MainPadSetup.exe',
       winSteps: [
-        'Run MainPadSetup.exe and click Install Sekarang. The wizard installs the app, creates Desktop/Start Menu shortcuts, and opens Windows Firewall for UDP ports 39515 & 39516.',
+        'Run MainPadSetup.exe and click Install Sekarang. The wizard installs the app, creates Desktop/Start Menu shortcuts, and adds a permanent Windows Firewall rule for UDP ports 39515 & 39516 (Public & Private) so you do not need Run as Administrator every time.',
+        'If using the portable build or your phone cannot connect, open Settings in MainPad Windows and click Allow Firewall (1x Admin for UDP 39515–39516) once.',
         'When MainPad opens, check the XBOX DRIVER (VIGEMBUS) card. If not installed yet, click Install ViGEmBus to automatically download and install it.',
         'If there is no Wi-Fi router nearby, click Nyalakan Hotspot to start a Wi-Fi network named MainPad-<PCName> with its password shown.',
         'Background mode: Closing the window (X) hides MainPad to the System Tray. Right-click the tray icon and choose Quit to exit completely.',

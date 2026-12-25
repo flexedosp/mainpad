@@ -20,7 +20,7 @@
                    RenderOptions.BitmapScalingMode="HighQuality" />
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="MainPad Setup" FontSize="22" FontWeight="Bold" Foreground="#F9FAFB" />
-                <TextBlock Text="Versi 1.0.1  •  by Flex Bro" FontSize="12.5" Foreground="#60A5FA" />
+                <TextBlock Text="Versi 1.0.2  •  by Flex Bro" FontSize="12.5" Foreground="#60A5FA" />
             </StackPanel>
         </StackPanel>
 

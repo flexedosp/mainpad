@@ -10,7 +10,7 @@ public sealed record ExistingInstallInfo(bool IsInstalled, string? InstalledVers
 
 public static class InstallerEngine
 {
-    public const string AppVersion = "1.0.1";
+    public const string AppVersion = "1.0.2";
     private const string UninstallSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\MainPad";
 
     public static string GetInstallDirectory() =>
@@ -198,8 +198,8 @@ public static class InstallerEngine
         {
             using var proc = Process.Start(new ProcessStartInfo
             {
-                FileName = "netsh",
-                Arguments = "advfirewall firewall add rule name=\"MainPad UDP\" dir=in action=allow protocol=UDP localport=39515,39516",
+                FileName = "cmd.exe",
+                Arguments = "/c netsh advfirewall firewall delete rule name=\"MainPad UDP\" >nul 2>&1 & netsh advfirewall firewall add rule name=\"MainPad UDP\" dir=in action=allow protocol=UDP localport=39515,39516 profile=any",
                 UseShellExecute = true,
                 Verb = "runas",
                 WindowStyle = ProcessWindowStyle.Hidden
