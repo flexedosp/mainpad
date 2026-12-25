@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=MainPad
+Comment=Android Virtual Xbox 360 Controller Receiver
+Exec=/usr/bin/mainpad
+Icon=mainpad
+Terminal=true
+Type=Application
+Categories=Game;Utility;

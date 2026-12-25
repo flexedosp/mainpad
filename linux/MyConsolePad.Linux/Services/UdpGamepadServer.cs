@@ -1,0 +1,194 @@
+using System.Net;
+using System.Net.Sockets;
+using MyConsolePad.Linux.Protocol;
+
+namespace MyConsolePad.Linux.Services;
+
+public sealed class UdpGamepadServer : IAsyncDisposable
+{
+    private readonly DeviceManager _deviceManager;
+    private readonly int _gamepadPort;
+    private readonly int _discoveryPort;
+    private UdpClient? _gamepadSocket;
+    private UdpClient? _discoverySocket;
+    private CancellationTokenSource? _cts;
+    private Task? _runTask;
+
+    public UdpGamepadServer(
+        DeviceManager deviceManager,
+        int gamepadPort = GamepadProtocol.DefaultGamepadPort,
+        int discoveryPort = GamepadProtocol.DefaultDiscoveryPort)
+    {
+        _deviceManager = deviceManager;
+        _gamepadPort = gamepadPort;
+        _discoveryPort = discoveryPort;
+        _deviceManager.DeviceDisconnected += OnDeviceDisconnected;
+    }
+
+    public void Start()
+    {
+        if (_cts is not null)
+        {
+            return;
+        }
+
+        _cts = new CancellationTokenSource();
+        _gamepadSocket = new UdpClient(_gamepadPort);
+        _discoverySocket = new UdpClient(_discoveryPort) { EnableBroadcast = true };
+
+        _runTask = Task.WhenAll(
+            ReceiveGamepadLoopAsync(_cts.Token),
+            ReceiveDiscoveryLoopAsync(_cts.Token),
+            SweepTimeoutsLoopAsync(_cts.Token));
+    }
+
+    private async Task ReceiveGamepadLoopAsync(CancellationToken ct)
+    {
+        if (_gamepadSocket is null)
+        {
+            return;
+        }
+
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                var result = await _gamepadSocket.ReceiveAsync(ct);
+                ProcessPacket(result.Buffer, result.RemoteEndPoint);
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            catch (ObjectDisposedException)
+            {
+                break;
+            }
+            catch
+            {
+                // Ignore malformed datagrams.
+            }
+        }
+    }
+
+    private void ProcessPacket(byte[] buffer, IPEndPoint remoteEndPoint)
+    {
+        if (buffer.Length == 0)
+        {
+            return;
+        }
+
+        var now = DateTime.UtcNow;
+        switch ((PacketType)buffer[0])
+        {
+            case PacketType.Handshake when GamepadProtocol.TryParseHandshake(buffer, out var handshake):
+            {
+                byte slot = _deviceManager.HandleHandshake(handshake, remoteEndPoint, now);
+                byte[] ack = GamepadProtocol.BuildHandshakeAck(slot);
+                _gamepadSocket?.Send(ack, ack.Length, remoteEndPoint);
+                break;
+            }
+            case PacketType.Input when GamepadProtocol.TryParseInput(buffer, out var input):
+                _deviceManager.HandleInput(input, remoteEndPoint, now);
+                break;
+            case PacketType.Heartbeat when GamepadProtocol.TryParseHeartbeat(buffer, out var heartbeat):
+                if (_deviceManager.HandleHeartbeat(heartbeat, remoteEndPoint, now))
+                {
+                    byte[] ack = GamepadProtocol.BuildHeartbeatAck();
+                    _gamepadSocket?.Send(ack, ack.Length, remoteEndPoint);
+                }
+                break;
+            case PacketType.Disconnect:
+                _deviceManager.HandleDisconnect(remoteEndPoint);
+                break;
+        }
+    }
+
+    private async Task ReceiveDiscoveryLoopAsync(CancellationToken ct)
+    {
+        if (_discoverySocket is null)
+        {
+            return;
+        }
+
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                var result = await _discoverySocket.ReceiveAsync(ct);
+                if (GamepadProtocol.IsDiscoveryRequest(result.Buffer))
+                {
+                    byte[] response = GamepadProtocol.BuildDiscoveryResponse(
+                        Environment.MachineName,
+                        (ushort)_gamepadPort);
+                    await _discoverySocket.SendAsync(response, response.Length, result.RemoteEndPoint);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                break;
+            }
+            catch (ObjectDisposedException)
+            {
+                break;
+            }
+            catch
+            {
+                // Ignore transient errors.
+            }
+        }
+    }
+
+    private async Task SweepTimeoutsLoopAsync(CancellationToken ct)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(1));
+        while (await timer.WaitForNextTickAsync(ct))
+        {
+            _deviceManager.SweepTimedOutDevices(DateTime.UtcNow);
+        }
+    }
+
+    private void OnDeviceDisconnected(ConnectedDeviceInfo device)
+    {
+        if (_gamepadSocket is null)
+        {
+            return;
+        }
+
+        try
+        {
+            byte[] packet = GamepadProtocol.BuildDisconnect();
+            _gamepadSocket.Send(packet, packet.Length, device.EndPoint);
+        }
+        catch
+        {
+            // Best-effort notification.
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _deviceManager.DeviceDisconnected -= OnDeviceDisconnected;
+        if (_cts is not null)
+        {
+            await _cts.CancelAsync();
+            _cts.Dispose();
+            _cts = null;
+        }
+
+        _gamepadSocket?.Dispose();
+        _discoverySocket?.Dispose();
+
+        if (_runTask is not null)
+        {
+            try
+            {
+                await _runTask;
+            }
+            catch
+            {
+                // Ignore shutdown exceptions.
+            }
+        }
+    }
+}

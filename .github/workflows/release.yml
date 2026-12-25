@@ -1,0 +1,116 @@
+name: Build and Release MainPad
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run Windows Tests
+        run: dotnet test windows/MyConsolePad.slnx
+
+      - name: Publish Main Pad.exe
+        run: |
+          dotnet publish windows/MyConsolePad.Windows/MyConsolePad.Windows.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -o windows/publish
+
+      - name: Build MainPadSetup.exe
+        shell: pwsh
+        run: .\windows\build-installer.ps1
+
+      - name: Upload Windows Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: windows/publish/MainPadSetup.exe
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Run Linux Tests
+        run: dotnet test linux/MyConsolePad.Linux.slnx
+
+      - name: Publish mainpad-linux
+        run: |
+          dotnet publish linux/MyConsolePad.Linux/MyConsolePad.Linux.csproj \
+            -c Release -r linux-x64 --self-contained true \
+            -p:PublishSingleFile=true -o linux/publish
+
+      - name: Build Debian .deb Package
+        run: |
+          dotnet run --project linux/DebPacker/DebPacker.csproj -- \
+            linux/publish/mainpad_1.0.0_amd64.deb \
+            linux/packaging/deb \
+            linux/publish/mainpad-linux \
+            assets/myconsolepad_icon.png
+
+      - name: Upload Debian Package
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb
+          path: linux/publish/mainpad_1.0.0_amd64.deb
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Build & Test Android APK
+        working-directory: android
+        run: |
+          sed -i '/org.gradle.java.home/d' gradle.properties
+          chmod +x gradlew
+          ./gradlew testDebugUnitTest assembleDebug
+
+      - name: Upload Android APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: "android/app/build/outputs/apk/debug/Main Pad-beta.apk"
+
+  publish-release:
+    needs: [build-windows, build-linux, build-android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download All Artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Create Latest GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          make_latest: true
+          generate_release_notes: true
+          files: release-assets/*

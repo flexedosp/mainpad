@@ -1,0 +1,52 @@
+<Window x:Class="MyConsolePad.Windows.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About MainPad"
+        Icon="Assets/app.ico"
+        Width="450" SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        Background="#0B0F17" Foreground="#F3F4F6"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Image Source="Assets/app_logo.png" Width="80" Height="80" Margin="0,0,0,14"
+                   RenderOptions.BitmapScalingMode="HighQuality" />
+
+            <TextBlock Text="MainPad" FontSize="22" FontWeight="Bold" Foreground="#F9FAFB"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Versi 1.0.0  •  by Flex Bro" FontSize="12.5" FontWeight="SemiBold"
+                       Foreground="#60A5FA" HorizontalAlignment="Center" Margin="0,3,0,14" />
+
+            <Border Background="#131924" BorderBrush="#1F2937" BorderThickness="1"
+                    CornerRadius="10" Padding="16" Width="380">
+                <StackPanel>
+                    <TextBlock Text="Jadikan HP Android sebagai Virtual Xbox 360 Controller di Windows dengan latensi rendah melalui Wi-Fi atau USB."
+                               FontSize="12.5" Foreground="#D1D5DB" TextWrapping="Wrap" TextAlignment="Center" />
+                    <Separator Background="#1F2937" Margin="0,12" />
+                    <TextBlock Text="• Windows: .NET 10 WPF + ViGEmBus (XInput)" FontSize="11.5" Foreground="#9CA3AF" />
+                    <TextBlock Text="• Android: Kotlin Multi-Touch + Custom Layout Editor" FontSize="11.5" Foreground="#9CA3AF" Margin="0,4,0,0" />
+                    <TextBlock Text="• Protokol: Binary UDP :39515 &amp; Auto-Discovery :39516" FontSize="11.5" Foreground="#9CA3AF" Margin="0,4,0,0" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <Button Grid.Row="1" Content="Tutup" Click="CloseButton_Click"
+                HorizontalAlignment="Right" Padding="18,8" Margin="0,14,0,0"
+                Background="#2563EB" Foreground="#FFFFFF" FontWeight="SemiBold"
+                BorderThickness="0" Cursor="Hand">
+            <Button.Template>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </Button.Template>
+        </Button>
+    </Grid>
+</Window>

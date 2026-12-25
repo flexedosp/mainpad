@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MyConsolePad.Windows.Tests/MyConsolePad.Windows.Tests.csproj" />
+  <Project Path="MyConsolePad.Windows/MyConsolePad.Windows.csproj" />
+</Solution>

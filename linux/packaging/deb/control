@@ -1,0 +1,9 @@
+Package: mainpad
+Version: 1.0.0
+Section: utils
+Priority: optional
+Architecture: amd64
+Maintainer: Flex Bro <flexbro@local>
+Description: MainPad Virtual Xbox 360 Controller Receiver for Linux
+ Turns an Android phone running MainPad into a Virtual Xbox 360 Controller
+ over Wi-Fi (UDP) or USB using Linux kernel uinput.

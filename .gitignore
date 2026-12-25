@@ -1,0 +1,24 @@
+# .NET / Windows / Linux
+**/bin/
+**/obj/
+**/.vs/
+*.user
+windows/publish/
+windows/MyConsolePad.Installer/Assets/payload.zip
+linux/publish/
+
+# Android / Gradle
+**/.gradle/
+**/build/
+**/local.properties
+*.iml
+**/.idea/
+
+# Web / Node
+web/node_modules/
+web/dist/
+web/public/installer/
+
+# OS / Misc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,307 @@
+<Window x:Class="MyConsolePad.Windows.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="MainPad"
+        Icon="Assets/app.ico"
+        Height="660" Width="980" MinHeight="560" MinWidth="820"
+        Background="#0B0F17" Foreground="#F3F4F6"
+        FontFamily="Segoe UI Variable, Segoe UI, sans-serif"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <!-- Modern Pill Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#F9FAFB" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Subtle Card Style -->
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="#131924" />
+            <Setter Property="BorderBrush" Value="#1F2937" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Padding" Value="16" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                <Image Source="Assets/app_logo.png" Width="46" Height="46" Margin="0,0,14,0"
+                       RenderOptions.BitmapScalingMode="HighQuality" />
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="MainPad" FontSize="21" FontWeight="Bold" Foreground="#F9FAFB" />
+                    <TextBlock x:Name="AppSubtitleText" Text="Android Virtual Xbox Controller" FontSize="12.5" Foreground="#6B7280" Margin="0,1,0,0" />
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Background="#131924" BorderBrush="#1F2937" BorderThickness="1"
+                        CornerRadius="20" Padding="14,7" VerticalAlignment="Center" Margin="0,0,10,0">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="8" Height="8" Fill="#10B981" Margin="0,0,8,0" />
+                        <TextBlock x:Name="ServerStatusText" Text="UDP :39515  •  Discovery :39516"
+                                   FontSize="12" FontWeight="Medium" Foreground="#D1D5DB" />
+                    </StackPanel>
+                </Border>
+                <Button x:Name="SettingsButton" Style="{StaticResource ModernButton}"
+                        Background="#131924" Padding="12,7"
+                        Click="SettingsButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="#9CA3AF" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"
+                              Data="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" />
+                        <TextBlock x:Name="SettingsText" Text="Settings" Foreground="#D1D5DB" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- Status Cards -->
+        <Grid Grid.Row="1" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Network Card -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Wi-Fi Vector Icon -->
+                        <Path Fill="#60A5FA" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0"
+                              Data="M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L3,9C5.5,7.12 8.62,6 12,6C15.38,6 18.5,7.12 21,9L22.8,6.6C19.79,4.34 16.05,3 12,3M12,9C9.3,9 6.81,9.89 4.8,11.4L6.6,13.8C8.1,12.67 9.97,12 12,12C14.03,12 15.9,12.67 17.4,13.8L19.2,11.4C17.19,9.89 14.7,9 12,9Z" />
+                        <TextBlock x:Name="NetworkCardTitle" Text="ALAMAT PC &amp; HOTSPOT" FontSize="11" FontWeight="SemiBold" Foreground="#9CA3AF" />
+                    </StackPanel>
+                    <TextBlock x:Name="LocalIpText" Text="Mendeteksi IP..." FontSize="15" FontWeight="SemiBold"
+                               Foreground="#F9FAFB" Margin="0,8,0,4" TextWrapping="Wrap" />
+                    <TextBlock x:Name="HotspotStatusText" Text="Auto-Discovery aktif di jaringan lokal."
+                               FontSize="11.5" Foreground="#6B7280" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                        <Button x:Name="HotspotToggleButton" Style="{StaticResource ModernButton}"
+                                Background="#1F2937" Padding="12,6"
+                                Click="HotspotToggleButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Fill="#60A5FA" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"
+                                      Data="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,6A6,6 0 0,1 18,12C18,14.22 16.79,16.16 15,17.2L14,15.46C15.2,14.77 16,13.48 16,12A4,4 0 0,0 12,8A4,4 0 0,0 8,12C8,13.48 8.8,14.77 10,15.46L9,17.2C7.21,16.16 6,14.22 6,12A6,6 0 0,1 12,6M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10Z" />
+                                <TextBlock x:Name="HotspotButtonText" Text="Nyalakan Hotspot" Foreground="#D1D5DB" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- ViGEmBus Driver Card -->
+            <Border Grid.Column="2" x:Name="DriverCard" Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Shield Check Icon -->
+                        <Path Fill="#FBBF24" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0"
+                              Data="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z" />
+                        <TextBlock x:Name="DriverCardTitle" Text="DRIVER XBOX (VIGEMBUS)" FontSize="11" FontWeight="SemiBold" Foreground="#9CA3AF" />
+                    </StackPanel>
+                    <TextBlock x:Name="DriverStatusText" Text="Memeriksa ViGEmBus..." FontSize="13" FontWeight="Medium"
+                               Foreground="#FBBF24" Margin="0,10,0,0" TextWrapping="Wrap" />
+                    <StackPanel x:Name="DriverActionPanel" Orientation="Horizontal" Margin="0,12,0,0" Visibility="Collapsed">
+                        <Button x:Name="DownloadViGEmButton" Style="{StaticResource ModernButton}"
+                                Background="#D97706" Margin="0,0,8,0" Padding="12,6"
+                                Click="DownloadViGEmButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Fill="#FFFFFF" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"
+                                      Data="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z" />
+                                <TextBlock Text="Install ViGEmBus" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="RecheckDriverButton" Style="{StaticResource ModernButton}"
+                                Background="#1F2937" Padding="12,6"
+                                Click="RecheckDriverButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Fill="#D1D5DB" Width="13" Height="13" Stretch="Uniform" Margin="0,0,6,0"
+                                      Data="M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z" />
+                                <TextBlock Text="Cek Ulang" Foreground="#D1D5DB" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Device Detector Card -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <Grid Grid.Row="0" Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <!-- Smartphone Icon -->
+                        <Path Fill="#9CA3AF" Width="15" Height="15" Stretch="Uniform" Margin="0,0,8,0"
+                              Data="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z" />
+                        <TextBlock x:Name="ConnectedDevicesTitle" Text="PERANGKAT TERHUBUNG" FontSize="11.5" FontWeight="SemiBold"
+                                   Foreground="#D1D5DB" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <Border Grid.Column="1" Background="#1E293B" CornerRadius="12" Padding="10,4">
+                        <TextBlock x:Name="DeviceCountText" Text="0 / 4 Player"
+                                   FontSize="11.5" FontWeight="SemiBold" Foreground="#60A5FA" />
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="1">
+                    <DataGrid x:Name="DevicesGrid"
+                              AutoGenerateColumns="False"
+                              IsReadOnly="True"
+                              CanUserAddRows="False"
+                              CanUserDeleteRows="False"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="Horizontal"
+                              HorizontalGridLinesBrush="#1F2937"
+                              Background="#0B0F17"
+                              Foreground="#F3F4F6"
+                              BorderBrush="#1F2937"
+                              BorderThickness="1"
+                              RowBackground="#0B0F17"
+                              AlternatingRowBackground="#101622"
+                              SelectionMode="Single">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Background" Value="#131924" />
+                                <Setter Property="Foreground" Value="#6B7280" />
+                                <Setter Property="FontWeight" Value="SemiBold" />
+                                <Setter Property="FontSize" Value="11.5" />
+                                <Setter Property="Padding" Value="12,10" />
+                                <Setter Property="BorderBrush" Value="#1F2937" />
+                                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Style.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#1E3A8A" />
+                                        <Setter Property="Foreground" Value="#FFFFFF" />
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Padding" Value="12,10" />
+                                <Setter Property="BorderThickness" Value="0" />
+                                <Setter Property="Background" Value="Transparent" />
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <Border Padding="{TemplateBinding Padding}" Background="{TemplateBinding Background}">
+                                                <ContentPresenter VerticalAlignment="Center" />
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.CellStyle>
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Slot" Binding="{Binding PlayerSlot, StringFormat=Player {0}}" Width="85" />
+                            <DataGridTextColumn Header="Perangkat" Binding="{Binding DeviceName}" Width="185" />
+                            <DataGridTextColumn Header="Koneksi" Binding="{Binding TransportDisplay}" Width="85" />
+                            <DataGridTextColumn Header="Alamat IP" Binding="{Binding EndpointDisplay}" Width="165" />
+                            <DataGridTextColumn Header="Baterai" Binding="{Binding BatteryDisplay}" Width="80" />
+                            <DataGridTextColumn Header="Paket" Binding="{Binding PacketCount}" Width="80" />
+                            <DataGridTextColumn Header="Input Terakhir" Binding="{Binding LastButtonsSummary}" Width="*" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Empty State Overlay -->
+                    <StackPanel x:Name="EmptyStatePanel" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                IsHitTestVisible="False">
+                        <Path Fill="#374151" Width="38" Height="38" Stretch="Uniform" Margin="0,0,0,10"
+                              Data="M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z" />
+                        <TextBlock x:Name="EmptyStateTitle" Text="Belum ada HP terhubung" FontSize="14" FontWeight="SemiBold"
+                                   Foreground="#9CA3AF" HorizontalAlignment="Center" />
+                        <TextBlock x:Name="EmptyStateSubtitle" Text="Buka MainPad di Android pada Wi-Fi yang sama, atau klik Simulasi HP."
+                                   FontSize="12" Foreground="#6B7280" Margin="0,4,0,0" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Footer Controls -->
+        <StackPanel Grid.Row="3" Margin="0,14,0,0">
+            <TextBlock x:Name="FooterHintText" Text="Otomatis terputus jika tidak ada sinyal heartbeat selama 2,5 detik."
+                       FontSize="11.5" Foreground="#6B7280" Margin="0,0,0,10" />
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="SimulateDeviceButton" Style="{StaticResource ModernButton}"
+                        Background="#2563EB" Margin="0,0,10,0"
+                        Click="SimulateDeviceButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="#FFFFFF" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0"
+                              Data="M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z" />
+                        <TextBlock x:Name="SimulateButtonText" Text="Simulasi HP" />
+                    </StackPanel>
+                </Button>
+                <Button x:Name="DisconnectSelectedButton" Style="{StaticResource ModernButton}"
+                        Background="#1F2937"
+                        Click="DisconnectSelectedButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Fill="#F87171" Width="13" Height="13" Stretch="Uniform" Margin="0,0,7,0"
+                              Data="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z" />
+                        <TextBlock x:Name="DisconnectButtonText" Text="Putuskan" Foreground="#F87171" />
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

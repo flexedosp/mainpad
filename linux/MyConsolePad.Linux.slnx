@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MyConsolePad.Linux/MyConsolePad.Linux.csproj" />
+  <Project Path="MyConsolePad.Linux.Tests/MyConsolePad.Linux.Tests.csproj" />
+</Solution>
