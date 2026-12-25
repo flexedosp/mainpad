@@ -5,7 +5,11 @@
 <h1 align="center">MainPad (by Flex Bro)</h1>
 
 <p align="center">
-  <strong>Jadikan HP Android sebagai Virtual Xbox 360 Controller (XInput) untuk PC Windows &amp; Linux.</strong>
+  <strong>Turn your Android phone into a Virtual Xbox 360 Controller (XInput) for Windows &amp; Linux.</strong>
+</p>
+
+<p align="center">
+  <strong>English</strong> &bull; <a href="README.id.md">Bahasa Indonesia</a>
 </p>
 
 <p align="center">
@@ -18,101 +22,73 @@
 
 ---
 
-## Tentang MainPad
+## About MainPad
 
-**MainPad** adalah aplikasi lintas platform yang mengubah HP Android Anda menjadi **Xbox 360 Controller** asli di PC melalui jaringan **Wi-Fi**, **Hotspot bawaan**, maupun kabel **USB Tethering**. Karena dikenali di level driver sistem (**ViGEmBus** di Windows dan **`/dev/uinput`** di Linux), MainPad langsung kompatibel dengan **Steam**, **Roblox**, **Xbox Game Pass**, hingga berbagai emulator tanpa perlu konfigurasi ulang di setiap game.
+**MainPad** is a cross-platform application that turns your Android phone into a native **Xbox 360 Controller** on your PC over **Wi-Fi**, a built-in **Mobile Hotspot**, or **USB Tethering**. Because it operates at the system driver level (**ViGEmBus** on Windows and **`/dev/uinput`** on Linux), MainPad works seamlessly with **Steam**, **Roblox**, **Xbox Game Pass**, and emulators without extra per-game configuration.
 
 ---
 
-## Fitur Utama
+## Key Features
 
-- **Latensi Super Rendah:** Menggunakan protokol biner **17-byte** lewat **UDP Socket** (`:39515` untuk data gamepad, `:39516` untuk *Auto-Discovery*).
-- **Auto-Discovery & Hotspot Bawaan:**
-  - HP otomatis menemukan PC di jaringan Wi-Fi yang sama (*MulticastLock* + *subnet broadcast*).
-  - Di Windows & Linux tersedia fitur menyalakan Wi-Fi Hotspot bernama `MainPad-<NamaPC>` langsung dari aplikasi.
+- **Ultra-Low Latency:** Streams compact **17-byte** binary packets over **UDP** (`:39515` for controller input, `:39516` for Auto-Discovery).
+- **Auto-Discovery & Built-in Hotspot:**
+  - Automatically discovers PCs on the same Wi-Fi network (`MulticastLock` + subnet broadcast).
+  - Includes a built-in `MainPad-<PCName>` Wi-Fi Hotspot toggle on Windows and Linux.
 - **Multi-Touch Xbox Layout & Custom Editor:**
-  - Lengkap dengan Analog Kiri/Kanan, D-Pad, A/B/X/Y, LB/RB, LT/RT, Back, Xbox Guide, dan Start.
-  - Mode **Edit Layout**: geser posisi grup tombol (1 jari) dan ubah ukuran tombol (*pinch-to-resize* 2 jari atau tombol `−` / `+`), tersimpan otomatis di HP.
-- **Efek Getar (*Rumble / Force Feedback*):** Sinyal getar XInput dari game PC diteruskan langsung ke motor getar HP Android.
-- **Device Detector (1–4 Player) & Sinkronisasi Dua Arah:**
-  - Memantau Slot Player `1–4`, nama perangkat, jenis koneksi (`Wi-Fi`/`USB`), alamat IP, baterai HP, dan status input terakhir.
-  - Putus koneksi langsung tersinkronisasi dua arah (dan otomatis timeout dalam `2,5 detik` jika HP terputus mendadak).
-- **Berjalan di Latar Belakang (*System Tray*):** Di Windows, menutup jendela (`X`) menyembunyikan aplikasi ke *System Tray* agar tetap aktif saat bermain game; klik kanan tray → **Quit** untuk keluar.
-- **Dukungan Dua Bahasa:** Tersedia dalam **Bahasa Indonesia** dan **English** di Windows, Android, dan Website.
+  - Full Xbox 360 layout: Left/Right Analog Sticks, D-Pad, A/B/X/Y, LB/RB, LT/RT, Back, Xbox Guide, and Start.
+  - **Edit Layout** mode: drag control groups with 1 finger and resize them with 2-finger pinch-to-resize (or `−` / `+` buttons), saved persistently on your phone.
+- **Rumble / Force Feedback:** Forwards XInput vibration signals from PC games straight to your phone's vibrator.
+- **Device Detector (1–4 Players) & Two-Way Sync:**
+  - Tracks Player slots `1–4`, device name, connection type (`Wi-Fi`/`USB`), IP address, battery level, and last input.
+  - Instant two-way disconnect synchronization (plus `2.5s` automatic timeout recovery).
+- **Background System Tray (Windows):** Closing the window (`X`) minimizes MainPad to the System Tray so it stays active while gaming; right-click tray → **Quit** to exit.
+- **Bilingual Support:** Available in **English** and **Bahasa Indonesia** across Windows, Android, and the promotional website.
 
 ---
 
-## Struktur Repositori
+## Repository Structure
 
-| Folder / File | Deskripsi |
+| Path | Description |
 | :--- | :--- |
-| `windows/MyConsolePad.Windows/` | Aplikasi Receiver Desktop Windows (`.NET 10 WPF` + `Nefarius.ViGEm.Client` + Auto-Installer ViGEmBus + Hotspot + System Tray). |
-| `windows/MyConsolePad.Installer/` | Wizard Installer Windows (`MainPadSetup.exe`) dengan deteksi *Update / Reinstall / Uninstall* & aturan Firewall otomatis. |
-| `linux/MyConsolePad.Linux/` | Receiver Linux (`.NET 10` + `/dev/uinput` native `ioctl` + Hotspot `nmcli`). |
-| `linux/DebPacker/` & `linux/build-deb.ps1` | Pembuat paket Debian installer (`mainpad_1.0.0_amd64.deb`). |
-| `android/` | Aplikasi Controller Android (Kotlin + Multi-Touch `GamepadView` + `ScaleGestureDetector`). |
-| `android-tv/` | Receiver eksperimental untuk Android TV (navigasi berbasis `AccessibilityService`). |
-| `web/` | Website promosi & panduan instalasi (React + Vite + TypeScript, bilingual ID/EN). |
-| `docs/PROTOCOL.md` | Spesifikasi protokol biner UDP antara Android dan PC. |
-| `LICENSE` | Lisensi resmi **MIT License**. |
+| `windows/MyConsolePad.Windows/` | Windows Desktop Receiver (`.NET 10 WPF` + `Nefarius.ViGEm.Client` + ViGEmBus Auto-Installer + Hotspot + System Tray). |
+| `windows/MyConsolePad.Installer/` | Windows Setup Wizard (`MainPadSetup.exe`) with Update / Reinstall / Uninstall detection & Firewall setup. |
+| `linux/MyConsolePad.Linux/` | Linux Receiver (`.NET 10` + native `/dev/uinput` `ioctl` + `nmcli` Hotspot). |
+| `linux/DebPacker/` & `linux/build-deb.ps1` | Debian `.deb` packager (`mainpad_1.0.0_amd64.deb`). |
+| `android/` | Android Controller App (Kotlin + Multi-Touch `GamepadView` + `ScaleGestureDetector`). |
+| `android-tv/` | Experimental Android TV Receiver (`AccessibilityService` navigation). |
+| `web/` | Promotional & installation guide website (React + Vite + TypeScript, bilingual EN/ID). |
+| `docs/PROTOCOL.md` | Binary UDP protocol specification between Android and PC. |
+| `LICENSE` | Official **MIT License**. |
 
 ---
 
-## Cara Instalasi & Penggunaan
+## Installation & Usage
 
-Unduh installer versi terbaru dari **[GitHub Releases (Latest)](https://github.com/flexedosp/mainpad/releases/latest)**:
+Download the latest installers from **[GitHub Releases (Latest)](https://github.com/flexedosp/mainpad/releases/latest)**:
 - **Windows:** [MainPadSetup.exe](https://github.com/flexedosp/mainpad/releases/latest/download/MainPadSetup.exe)
 - **Linux (Ubuntu/Debian):** [mainpad_1.0.0_amd64.deb](https://github.com/flexedosp/mainpad/releases/latest/download/mainpad_1.0.0_amd64.deb)
 - **Android:** [Main.Pad-beta.apk](https://github.com/flexedosp/mainpad/releases/latest/download/Main.Pad-beta.apk)
 
 ### 1. Windows
-1. Jalankan **`MainPadSetup.exe`** (dari `windows/publish/` atau halaman website).
-2. Jika driver **ViGEmBus** belum terpasang, klik **Install ViGEmBus** di dalam aplikasi untuk mengunduh dan memasangnya secara otomatis.
-3. Pastikan HP dan PC berada di Wi-Fi yang sama (atau klik **Nyalakan Hotspot** di MainPad).
+1. Run **`MainPadSetup.exe`**.
+2. If **ViGEmBus** is not installed yet, click **Install ViGEmBus** inside MainPad to download and install it automatically.
+3. Connect your phone and PC to the same Wi-Fi (or click **Turn On Hotspot** in MainPad).
 
 ### 2. Linux (Ubuntu / Debian)
 ```bash
-sudo apt install ./linux/publish/mainpad_1.0.0_amd64.deb
+sudo apt install ./mainpad_1.0.0_amd64.deb
 sudo ufw allow 39515/udp && sudo ufw allow 39516/udp
 mainpad
 ```
-*(Gunakan `mainpad --hotspot` untuk menyalakan Wi-Fi Hotspot otomatis via `nmcli`.)*
+*(Pass `--hotspot` to automatically start a Wi-Fi Hotspot via `nmcli`.)*
 
 ### 3. Android
-1. Pasang **`Main Pad-beta.apk`** (minimal Android 8.0 Oreo).
-2. Buka **MainPad**, ketuk **Cari PC Otomatis** (atau masukkan IP PC secara manual).
-3. Ketuk **Edit Layout** di bar atas kapan saja untuk menggeser dan mengatur ukuran tombol.
+1. Install **`Main.Pad-beta.apk`** (Android 8.0 Oreo or newer).
+2. Open **MainPad** and tap **Find PC Auto** (or enter the PC IP manually).
+3. Tap **Edit Layout** in the top bar anytime to drag and resize button groups.
 
 ---
 
-## Build dari Source Code
+## License
 
-- **Windows (Test, App & Installer):**
-  ```powershell
-  dotnet test windows/MyConsolePad.slnx
-  dotnet publish windows/MyConsolePad.Windows/MyConsolePad.Windows.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o windows/publish
-  .\windows\build-installer.ps1
-  ```
-- **Linux (Test, Binary & `.deb`):**
-  ```powershell
-  dotnet test linux/MyConsolePad.Linux.slnx
-  dotnet publish linux/MyConsolePad.Linux/MyConsolePad.Linux.csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=true -o linux/publish
-  .\linux\build-deb.ps1
-  ```
-- **Android APK:**
-  ```powershell
-  cd android
-  .\gradlew.bat testDebugUnitTest assembleDebug
-  ```
-- **Website (React + Vite):**
-  ```powershell
-  cd web
-  npm install
-  npm run build
-  ```
-
----
-
-## Lisensi
-
-Proyek ini dirilis di bawah lisensi **[MIT License](LICENSE)** — bebas digunakan, dimodifikasi, dan dibagikan dengan tetap menyertakan hak cipta **Flex Bro**.
+This project is licensed under the **[MIT License](LICENSE)** — free to use, modify, and distribute with attribution to **Flex Bro**.
