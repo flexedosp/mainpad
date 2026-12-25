@@ -22,6 +22,9 @@
 
 ---
 
+> [!NOTE]
+> Mohon luangkan 1 menit untuk membaca panduan singkat di bawah agar proses instalasi dan izin aplikasi (seperti izin Wi-Fi/Lokasi di Android) dipahami dengan benar.
+
 ## Tentang MainPad
 
 **MainPad** adalah aplikasi lintas platform yang mengubah HP Android Anda menjadi **Xbox 360 Controller** asli di PC melalui jaringan **Wi-Fi**, **Hotspot bawaan**, maupun kabel **USB Tethering**. Karena dikenali di level driver sistem (**ViGEmBus** di Windows dan **`/dev/uinput`** di Linux), MainPad langsung kompatibel dengan **Steam**, **Roblox**, **Xbox Game Pass**, hingga berbagai emulator tanpa perlu konfigurasi ulang di setiap game.
