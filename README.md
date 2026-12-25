@@ -69,7 +69,7 @@
 
 Download the latest installers from **[GitHub Releases (Latest)](https://github.com/flexedosp/mainpad/releases/latest)**:
 - **Windows:** [MainPadSetup.exe](https://github.com/flexedosp/mainpad/releases/latest/download/MainPadSetup.exe)
-- **Linux (Ubuntu/Debian):** [mainpad_1.0.0_amd64.deb](https://github.com/flexedosp/mainpad/releases/latest/download/mainpad_1.0.0_amd64.deb)
+- **Linux (Ubuntu/Debian):** [mainpad_1.0.1_amd64.deb](https://github.com/flexedosp/mainpad/releases/latest/download/mainpad_1.0.1_amd64.deb)
 - **Android:** [Main.Pad-beta.apk](https://github.com/flexedosp/mainpad/releases/latest/download/Main.Pad-beta.apk)
 
 ### 1. Windows
@@ -79,7 +79,7 @@ Download the latest installers from **[GitHub Releases (Latest)](https://github.
 
 ### 2. Linux (Ubuntu / Debian)
 ```bash
-sudo apt install ./mainpad_1.0.0_amd64.deb
+sudo apt install ./mainpad_1.0.1_amd64.deb
 sudo ufw allow 39515/udp && sudo ufw allow 39516/udp
 mainpad
 ```

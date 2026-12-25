@@ -68,7 +68,7 @@ export default function GuidePage({ lang, onBackHome }: GuidePageProps) {
                   <h2>{t.linuxTitle}</h2>
                 </div>
               </div>
-              <a href="/installer/mainpad_1.0.0_amd64.deb" download className="btn btn-primary">
+              <a href="/installer/mainpad_1.0.1_amd64.deb" download className="btn btn-primary">
                 <Download size={16} />
                 {t.linuxDownload}
               </a>
@@ -77,7 +77,7 @@ export default function GuidePage({ lang, onBackHome }: GuidePageProps) {
               <li>
                 {t.linuxSteps[0]}
                 <pre className="code-block">
-                  <Terminal size={14} /> sudo apt install ./mainpad_1.0.0_amd64.deb
+                  <Terminal size={14} /> sudo apt install ./mainpad_1.0.1_amd64.deb
                 </pre>
               </li>
               <li>

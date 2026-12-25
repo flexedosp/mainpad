@@ -279,7 +279,7 @@
 
         <!-- Footer Controls -->
         <StackPanel Grid.Row="3" Margin="0,14,0,0">
-            <TextBlock x:Name="FooterHintText" Text="Otomatis terputus jika tidak ada sinyal heartbeat selama 2,5 detik."
+            <TextBlock x:Name="FooterHintText" Text="Otomatis terputus jika tidak ada sinyal heartbeat selama 6 detik."
                        FontSize="11.5" Foreground="#6B7280" Margin="0,0,0,10" />
 
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">

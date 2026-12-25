@@ -5,6 +5,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Windows;
 using System.Windows.Media;
+using System.Windows.Threading;
 using MyConsolePad.Windows.Models;
 using MyConsolePad.Windows.Protocol;
 using MyConsolePad.Windows.Services;
@@ -22,6 +23,7 @@ public partial class MainWindow : Window
     private readonly TrayIconService _trayIconService;
     private readonly EventWaitHandle _showWindowEvent;
     private readonly RegisteredWaitHandle _showWindowWaitHandle;
+    private readonly DispatcherTimer _uiRefreshTimer;
     private readonly ObservableCollection<ConnectedDevice> _devices = [];
     private int _simCounter;
     private bool _isExiting;
@@ -49,6 +51,16 @@ public partial class MainWindow : Window
         DevicesGrid.ItemsSource = _devices;
         _deviceManager.DeviceConnected += OnDeviceConnected;
         _deviceManager.DeviceDisconnected += OnDeviceDisconnected;
+
+        _uiRefreshTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(200) };
+        _uiRefreshTimer.Tick += (_, _) =>
+        {
+            foreach (var d in _devices)
+            {
+                d.FlushUiSnapshot();
+            }
+        };
+        _uiRefreshTimer.Start();
 
         Loaded += MainWindow_Loaded;
         Closing += MainWindow_Closing;
@@ -146,6 +158,7 @@ public partial class MainWindow : Window
 
     private async void MainWindow_Closed(object? sender, EventArgs e)
     {
+        _uiRefreshTimer.Stop();
         _showWindowWaitHandle.Unregister(null);
         _showWindowEvent.Dispose();
         _deviceManager.DeviceConnected -= OnDeviceConnected;
@@ -231,8 +244,8 @@ public partial class MainWindow : Window
             "Buka MainPad di Android pada Wi-Fi yang sama, atau klik Simulasi HP.",
             "Open MainPad on Android on the same Wi-Fi, or click Simulate Phone.");
         FooterHintText.Text = LocalizationService.T(
-            "Otomatis terputus jika tidak ada sinyal heartbeat selama 2,5 detik.",
-            "Automatically disconnects if no heartbeat is received for 2.5 seconds.");
+            "Otomatis terputus jika tidak ada sinyal heartbeat selama 6 detik.",
+            "Automatically disconnects if no heartbeat is received for 6 seconds.");
         SimulateButtonText.Text = LocalizationService.T("Simulasi HP", "Simulate Phone");
         DisconnectButtonText.Text = LocalizationService.T("Putuskan", "Disconnect");
         UpdateHotspotUi(_hotspotService.GetCurrentState());

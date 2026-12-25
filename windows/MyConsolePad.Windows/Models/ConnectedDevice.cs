@@ -115,6 +115,15 @@ public sealed class ConnectedDevice : INotifyPropertyChanged
         set => SetField(ref _lastButtonsSummary, value);
     }
 
+    public long PendingPacketCount;
+    public string PendingButtonsSummary = "Idle";
+
+    public void FlushUiSnapshot()
+    {
+        PacketCount = Interlocked.Read(ref PendingPacketCount);
+        LastButtonsSummary = PendingButtonsSummary;
+    }
+
     public IPEndPoint? EndPoint { get; set; }
 
     public event PropertyChangedEventHandler? PropertyChanged;

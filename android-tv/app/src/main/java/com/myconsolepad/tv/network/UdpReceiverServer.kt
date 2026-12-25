@@ -131,7 +131,7 @@ class UdpReceiverServer(
         while (scope.isActive) {
             delay(500)
             val now = System.currentTimeMillis()
-            val expired = sessions.values.filter { now - it.lastSeenMs > 2500L }.map { it.deviceId }
+            val expired = sessions.values.filter { now - it.lastSeenMs > 6000L }.map { it.deviceId }
             expired.forEach { removeSession(it, notifyClient = true) }
         }
     }

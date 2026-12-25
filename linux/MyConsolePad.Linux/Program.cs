@@ -1,7 +1,7 @@
 using MyConsolePad.Linux.Services;
 
 Console.WriteLine("=================================================");
-Console.WriteLine("  MainPad Linux Receiver v1.0.0 (by Flex Bro)");
+Console.WriteLine("  MainPad Linux Receiver v1.0.1 (by Flex Bro)");
 Console.WriteLine("=================================================");
 
 using var factory = new UInputControllerFactory();

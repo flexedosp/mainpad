@@ -36,7 +36,7 @@ const platformMeta = [
     icon: Monitor,
     name: 'Linux',
     isController: false,
-    downloadHref: '/installer/mainpad_1.0.0_amd64.deb',
+    downloadHref: '/installer/mainpad_1.0.1_amd64.deb',
   },
   {
     icon: Smartphone,
@@ -356,7 +356,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="container">
-          MainPad v1.0.0 &bull; {t.footer} <strong>Flex Bro</strong>
+          MainPad v1.0.1 &bull; {t.footer} <strong>Flex Bro</strong>
         </div>
       </footer>
     </>

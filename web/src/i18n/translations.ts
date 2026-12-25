@@ -92,7 +92,7 @@ export const translations = {
         'Berjalan di latar belakang: Menutup jendela (X) akan menyembunyikan MainPad ke System Tray. Klik kanan ikon tray lalu pilih Quit jika ingin keluar penuh.',
       ],
       linuxTitle: '2. Instalasi di Linux (Ubuntu / Debian)',
-      linuxDownload: 'Download mainpad_1.0.0_amd64.deb',
+      linuxDownload: 'Download mainpad_1.0.1_amd64.deb',
       linuxSteps: [
         'Pasang paket Debian dengan perintah berikut (otomatis memuat modul kernel /dev/uinput dan aturan udev):',
         'Jika firewall ufw aktif, izinkan port UDP:',
@@ -207,7 +207,7 @@ export const translations = {
         'Background mode: Closing the window (X) hides MainPad to the System Tray. Right-click the tray icon and choose Quit to exit completely.',
       ],
       linuxTitle: '2. Installing on Linux (Ubuntu / Debian)',
-      linuxDownload: 'Download mainpad_1.0.0_amd64.deb',
+      linuxDownload: 'Download mainpad_1.0.1_amd64.deb',
       linuxSteps: [
         'Install the Debian package with the command below (automatically loads /dev/uinput and udev rules):',
         'If ufw firewall is active, allow the UDP ports:',

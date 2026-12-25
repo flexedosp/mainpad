@@ -17,6 +17,7 @@ import android.view.InputDevice
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.FrameLayout
@@ -60,6 +61,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var client: GamepadClient
     private lateinit var deviceId: String
     private var hardwareState = GamepadState()
+    private var wifiLock: WifiManager.WifiLock? = null
 
     @SuppressLint("HardwareIds")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -158,6 +160,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        releaseWifiLock()
         client.disconnect()
     }
 
@@ -383,14 +386,47 @@ class MainActivity : AppCompatActivity() {
         connectContainer.visibility = View.GONE
         gamepadContainer.visibility = View.VISIBLE
         connectedBadgeText.text = "Player $slot • Terhubung"
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        acquireWifiLock()
         setImmersiveMode(true)
     }
 
     private fun showConnectScreen(message: String) {
+        window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        releaseWifiLock()
         gamepadContainer.visibility = View.GONE
         connectContainer.visibility = View.VISIBLE
         statusText.text = message
         setImmersiveMode(false)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun acquireWifiLock() {
+        try {
+            if (wifiLock?.isHeld == true) return
+            val wm = applicationContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return
+            val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+            } else {
+                WifiManager.WIFI_MODE_FULL_HIGH_PERF
+            }
+            wifiLock = wm.createWifiLock(mode, "MainPadGamingLock").apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+        } catch (_: Exception) {
+            // Ignore if device restricts WifiLock.
+        }
+    }
+
+    private fun releaseWifiLock() {
+        try {
+            if (wifiLock?.isHeld == true) {
+                wifiLock?.release()
+            }
+        } catch (_: Exception) {
+            // Ignore release errors.
+        }
     }
 
     private fun setImmersiveMode(enabled: Boolean) {
@@ -483,7 +519,7 @@ class MainActivity : AppCompatActivity() {
     private fun showAboutDialog() {
         AlertDialog.Builder(this)
             .setIcon(R.mipmap.ic_launcher)
-            .setTitle("MainPad v1.0.0")
+            .setTitle("MainPad v1.0.1")
             .setMessage(
                 AppStrings.t(
                     "by Flex Bro\n\n" +
@@ -511,28 +547,32 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun triggerRumble(largeMotor: Int, smallMotor: Int) {
-        val intensity = maxOf(largeMotor, smallMotor).coerceIn(0, 255)
+        try {
+            val intensity = maxOf(largeMotor, smallMotor).coerceIn(0, 255)
 
-        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-            val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
-            vm?.defaultVibrator
-        } else {
-            @Suppress("DEPRECATION")
-            getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-        } ?: return
+            val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val vm = getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as? VibratorManager
+                vm?.defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
+            } ?: return
 
-        if (!vibrator.hasVibrator()) return
+            if (!vibrator.hasVibrator()) return
 
-        if (intensity == 0) {
-            vibrator.cancel()
-            return
+            if (intensity == 0) {
+                vibrator.cancel()
+                return
+            }
+
+            val amplitude = if (vibrator.hasAmplitudeControl()) {
+                intensity.coerceIn(1, 255)
+            } else {
+                VibrationEffect.DEFAULT_AMPLITUDE
+            }
+            vibrator.vibrate(VibrationEffect.createOneShot(1500L, amplitude))
+        } catch (_: Exception) {
+            // Never let vibration errors interrupt gameplay or UDP connection.
         }
-
-        val amplitude = if (vibrator.hasAmplitudeControl()) {
-            intensity.coerceAtLeast(1)
-        } else {
-            VibrationEffect.DEFAULT_AMPLITUDE
-        }
-        vibrator.vibrate(VibrationEffect.createOneShot(1500L, amplitude))
     }
 }

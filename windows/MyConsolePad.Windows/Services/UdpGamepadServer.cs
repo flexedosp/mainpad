@@ -37,6 +37,8 @@ public sealed class UdpGamepadServer : IAsyncDisposable
         _cts = new CancellationTokenSource();
         _gamepadSocket = new UdpClient(_gamepadPort);
         _discoverySocket = new UdpClient(_discoveryPort) { EnableBroadcast = true };
+        IgnoreUdpConnReset(_gamepadSocket);
+        IgnoreUdpConnReset(_discoverySocket);
 
         _runTask = Task.WhenAll(
             ReceiveGamepadLoopAsync(_cts.Token),
@@ -147,6 +149,24 @@ public sealed class UdpGamepadServer : IAsyncDisposable
         while (await timer.WaitForNextTickAsync(ct))
         {
             _deviceManager.SweepTimedOutDevices(DateTime.UtcNow);
+        }
+    }
+
+    private static void IgnoreUdpConnReset(UdpClient client)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        try
+        {
+            const int SioUdpConnReset = -1744830452;
+            client.Client.IOControl(SioUdpConnReset, [0], null);
+        }
+        catch
+        {
+            // Ignore if platform/socket does not support SIO_UDP_CONNRESET.
         }
     }
 

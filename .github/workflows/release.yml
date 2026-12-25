@@ -62,7 +62,7 @@ jobs:
       - name: Build Debian .deb Package
         run: |
           dotnet run --project linux/DebPacker/DebPacker.csproj -- \
-            linux/publish/mainpad_1.0.0_amd64.deb \
+            linux/publish/mainpad_1.0.1_amd64.deb \
             linux/packaging/deb \
             linux/publish/mainpad-linux \
             assets/myconsolepad_icon.png
@@ -71,7 +71,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: linux-deb
-          path: linux/publish/mainpad_1.0.0_amd64.deb
+          path: linux/publish/mainpad_1.0.1_amd64.deb
 
   build-android:
     runs-on: ubuntu-latest

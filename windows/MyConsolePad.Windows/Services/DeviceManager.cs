@@ -37,7 +37,7 @@ public sealed class DeviceManager : IDisposable
     public DeviceManager(IVirtualControllerFactory controllerFactory, TimeSpan? deviceTimeout = null)
     {
         _controllerFactory = controllerFactory;
-        _deviceTimeout = deviceTimeout ?? TimeSpan.FromMilliseconds(2500);
+        _deviceTimeout = deviceTimeout ?? TimeSpan.FromSeconds(6);
     }
 
     public IReadOnlyList<ConnectedDevice> GetConnectedDevices()
@@ -66,6 +66,7 @@ public sealed class DeviceManager : IDisposable
                 existing.Device.Port = remoteEndPoint.Port;
                 existing.Device.EndPoint = remoteEndPoint;
                 existing.Device.LastSeenUtc = utcNow;
+                existing.LastSequence = 0;
                 _deviceIdByEndpoint[remoteEndPoint] = handshake.DeviceId;
                 return (byte)existing.Device.PlayerSlot;
             }
@@ -119,9 +120,15 @@ public sealed class DeviceManager : IDisposable
             return false;
         }
 
+        if (input.SequenceNumber != 0 && input.SequenceNumber <= session.LastSequence)
+        {
+            return false;
+        }
+
+        session.LastSequence = input.SequenceNumber;
         session.Device.LastSeenUtc = utcNow;
-        session.Device.PacketCount++;
-        session.Device.LastButtonsSummary = input.Buttons == XboxButtonMask.None
+        Interlocked.Increment(ref session.Device.PendingPacketCount);
+        session.Device.PendingButtonsSummary = input.Buttons == XboxButtonMask.None
             ? "Idle"
             : input.Buttons.ToString();
 
@@ -227,5 +234,10 @@ public sealed class DeviceManager : IDisposable
         }
     }
 
-    private sealed record DeviceSession(ConnectedDevice Device, IVirtualController? Controller);
+    private sealed class DeviceSession(ConnectedDevice device, IVirtualController? controller)
+    {
+        public ConnectedDevice Device { get; } = device;
+        public IVirtualController? Controller { get; } = controller;
+        public uint LastSequence { get; set; }
+    }
 }

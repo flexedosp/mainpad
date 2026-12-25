@@ -8,6 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -29,7 +30,12 @@ class GamepadClient(
     private var targetPort: Int = GamepadProtocol.DEFAULT_GAMEPAD_PORT
     private var receiveJob: Job? = null
     private var heartbeatJob: Job? = null
+    private var sendJob: Job? = null
+    private var inputChannel: Channel<GamepadState>? = null
     private val sequence = AtomicInteger(0)
+
+    @Volatile
+    private var intentionallyClosed = false
 
     @Volatile
     var assignedSlot: Int = 0
@@ -150,6 +156,7 @@ class GamepadClient(
         }
 
         udpSocket.soTimeout = 0
+        intentionallyClosed = false
         socket = udpSocket
         targetAddress = address
         targetPort = port
@@ -157,18 +164,30 @@ class GamepadClient(
         lastServerSeenMs = System.currentTimeMillis()
         sequence.set(0)
 
+        val channel = Channel<GamepadState>(Channel.CONFLATED)
+        inputChannel = channel
+
         receiveJob = scope.launch { receiveLoop(udpSocket) }
         heartbeatJob = scope.launch { heartbeatLoop(udpSocket, address, port, batteryProvider) }
+        sendJob = scope.launch { sendLoop(udpSocket, address, port, channel) }
         slot
     }
 
     fun sendInput(state: GamepadState) {
-        val currentSocket = socket ?: return
-        val address = targetAddress ?: return
-        val payload = GamepadProtocol.buildInput(sequence.incrementAndGet(), state)
-        scope.launch {
+        inputChannel?.trySend(state)
+    }
+
+    private suspend fun sendLoop(
+        udpSocket: DatagramSocket,
+        address: InetAddress,
+        port: Int,
+        channel: Channel<GamepadState>
+    ) {
+        for (state in channel) {
+            if (udpSocket.isClosed || intentionallyClosed) break
+            val payload = GamepadProtocol.buildInput(sequence.incrementAndGet(), state)
             try {
-                currentSocket.send(DatagramPacket(payload, payload.size, address, targetPort))
+                udpSocket.send(DatagramPacket(payload, payload.size, address, port))
             } catch (_: Exception) {
                 // Ignore transient send errors on individual frames.
             }
@@ -176,6 +195,7 @@ class GamepadClient(
     }
 
     fun disconnect(sendBye: Boolean = true) {
+        intentionallyClosed = true
         val currentSocket = socket
         val address = targetAddress
         val port = targetPort
@@ -183,8 +203,12 @@ class GamepadClient(
         socket = null
         targetAddress = null
 
+        inputChannel?.close()
+        inputChannel = null
+        sendJob?.cancel()
         receiveJob?.cancel()
         heartbeatJob?.cancel()
+        sendJob = null
         receiveJob = null
         heartbeatJob = null
 
@@ -221,7 +245,11 @@ class GamepadClient(
                     PacketType.RUMBLE -> if (packet.length >= 3) {
                         val large = buffer[1].toInt() and 0xFF
                         val small = buffer[2].toInt() and 0xFF
-                        onRumble(large, small)
+                        try {
+                            onRumble(large, small)
+                        } catch (_: Exception) {
+                            // Never let rumble handler break the UDP receive loop.
+                        }
                     }
                     PacketType.DISCONNECT -> {
                         disconnect(sendBye = false)
@@ -232,7 +260,7 @@ class GamepadClient(
                     }
                 }
             } catch (_: Exception) {
-                if (!udpSocket.isClosed) {
+                if (!intentionallyClosed && !udpSocket.isClosed) {
                     disconnect(sendBye = false)
                     withContext(Dispatchers.Main) {
                         onDisconnected("Koneksi ke PC terputus.")
@@ -250,7 +278,7 @@ class GamepadClient(
         batteryProvider: () -> Byte
     ) {
         while (scope.isActive && !udpSocket.isClosed) {
-            if (System.currentTimeMillis() - lastServerSeenMs > 5000L) {
+            if (System.currentTimeMillis() - lastServerSeenMs > 8000L) {
                 disconnect(sendBye = false)
                 withContext(Dispatchers.Main) {
                     onDisconnected("PC tidak merespons (timeout).")
