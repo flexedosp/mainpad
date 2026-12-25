@@ -23,7 +23,7 @@
 ---
 
 > [!NOTE]
-> Mohon luangkan 1 menit untuk membaca panduan singkat di bawah agar proses instalasi dan izin aplikasi (seperti izin Wi-Fi/Lokasi di Android) dipahami dengan benar.
+> Mohon luangkan waktu untuk membaca panduan di bawah agar proses instalasi dan izin aplikasi (seperti izin Wi-Fi/Lokasi di Android) dipahami dengan benar.
 
 ## Tentang MainPad
 

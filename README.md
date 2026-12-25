@@ -23,7 +23,7 @@
 ---
 
 > [!NOTE]
-> Please take a minute to read the quick guide below so installation and app permissions (such as Android Wi-Fi/Location discovery) are clearly understood.
+> Please take some time to read the guide below so installation and app permissions (such as Android Wi-Fi/Location discovery) are clearly understood.
 
 ## About MainPad
 
