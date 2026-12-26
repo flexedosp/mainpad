@@ -1,8 +1,8 @@
 using MyConsolePad.Linux.Services;
 
-Console.WriteLine("=================================================");
-Console.WriteLine("  MainPad Linux Receiver v1.0.1 (by Flex Bro)");
-Console.WriteLine("=================================================");
+Console.WriteLine("╔══════════════════════════════════════════════════╗");
+Console.WriteLine("║       MainPad Linux Receiver v1.2.0 (Flex Bro)   ║");
+Console.WriteLine("╚══════════════════════════════════════════════════╝");
 
 using var factory = new UInputControllerFactory();
 Console.WriteLine($"[uinput] {factory.StatusMessage}");
@@ -22,7 +22,7 @@ if (args.Contains("--hotspot"))
 }
 
 server.Start();
-Console.WriteLine("[server] Mendengarkan UDP :27015 & Discovery :27016");
+Console.WriteLine("[server] Mendengarkan UDP :39515 & Discovery :39516");
 Console.WriteLine("Perintah: [l] Daftar Device | [h] Nyalakan Hotspot | [d <slot>] Putuskan | [q] Keluar");
 
 while (true)

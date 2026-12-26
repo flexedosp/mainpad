@@ -3,6 +3,202 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              Background="#0B0F17" Foreground="#F3F4F6"
              FontFamily="Segoe UI Variable, Segoe UI, sans-serif">
+    <UserControl.Resources>
+        <!-- Modern Rounded Button -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Foreground" Value="#F9FAFB" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="13,7" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Root" Background="{TemplateBinding Background}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.88" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.75" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Segmented Pill Tab for P1-P4 -->
+        <Style x:Key="SlotPillRadio" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#9CA3AF" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Pill" Background="#0B0F17" BorderBrush="#1F2937" BorderThickness="1"
+                                CornerRadius="8" Padding="12,5">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Pill" Property="Background" Value="#2563EB" />
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="#3B82F6" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Pill" Property="BorderBrush" Value="#4B5563" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Dark TextBox -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="#0B0F17" />
+            <Setter Property="Foreground" Value="#F9FAFB" />
+            <Setter Property="CaretBrush" Value="#60A5FA" />
+            <Setter Property="BorderBrush" Value="#1F2937" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="BoxBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="BoxBorder" Property="BorderBrush" Value="#3B82F6" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Dark CheckBox -->
+        <Style x:Key="ModernCheckBox" TargetType="CheckBox">
+            <Setter Property="Foreground" Value="#E5E7EB" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="CheckBorder" Width="17" Height="17" CornerRadius="5"
+                                    Background="#0B0F17" BorderBrush="#374151" BorderThickness="1.5"
+                                    Margin="0,0,8,0" VerticalAlignment="Center">
+                                <Path x:Name="CheckMark" Visibility="Collapsed"
+                                      Data="M3,8.5 L6.5,12 L13,4.5"
+                                      Stroke="#FFFFFF" StrokeThickness="2"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                            </Border>
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="CheckBorder" Property="Background" Value="#2563EB" />
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#3B82F6" />
+                                <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CheckBorder" Property="BorderBrush" Value="#60A5FA" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Dark ComboBox -->
+        <Style x:Key="DarkComboBox" TargetType="ComboBox">
+            <Setter Property="Background" Value="#0B0F17" />
+            <Setter Property="Foreground" Value="#F3F4F6" />
+            <Setter Property="BorderBrush" Value="#1F2937" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="Background" Value="#0F172A" />
+                        <Setter Property="Foreground" Value="#F3F4F6" />
+                        <Setter Property="Padding" Value="10,6" />
+                        <Style.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter Property="Background" Value="#2563EB" />
+                                <Setter Property="Foreground" Value="#FFFFFF" />
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton x:Name="ToggleButton"
+                                          IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                          Focusable="False" ClickMode="Press" Cursor="Hand">
+                                <ToggleButton.Template>
+                                    <ControlTemplate TargetType="ToggleButton">
+                                        <Border x:Name="Bg" Background="#0B0F17" BorderBrush="#1F2937"
+                                                BorderThickness="1" CornerRadius="8" Padding="10,6">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="1" Fill="#9CA3AF" Width="10" Height="6"
+                                                      Stretch="Uniform" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                      Data="M0,0 L5,5 L10,0 Z" />
+                                            </Grid>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Bg" Property="BorderBrush" Value="#3B82F6" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </ToggleButton.Template>
+                            </ToggleButton>
+                            <ContentPresenter x:Name="ContentSite" IsHitTestVisible="False"
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              Margin="10,6,28,6" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                            <Popup x:Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}"
+                                   AllowsTransparency="True" Focusable="False" PopupAnimation="Fade">
+                                <Border MinWidth="{TemplateBinding ActualWidth}" MaxHeight="240"
+                                        Background="#0F172A" BorderBrush="#374151" BorderThickness="1"
+                                        CornerRadius="8" Margin="0,4,0,0" Padding="2">
+                                    <ScrollViewer SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -11,32 +207,35 @@
 
         <!-- Top Bar: Player Selector & Preset Manager -->
         <Border Grid.Row="0" Background="#131924" BorderBrush="#1F2937" BorderThickness="1"
-                CornerRadius="12" Padding="14,12" Margin="0,0,0,14">
+                CornerRadius="12" Padding="16,12" Margin="0,0,0,14">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="10" />
+                    <RowDefinition Height="12" />
                     <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
 
-                <!-- Row 0: Device Status & Player Slot Radios -->
+                <!-- Row 0: Device Status & Player Slot Pill Tabs -->
                 <Grid Grid.Row="0">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <TextBlock x:Name="DeviceStatusText" Grid.Column="0"
-                               Text="Player 1: belum ada perangkat terhubung"
-                               FontSize="12.5" FontWeight="SemiBold" Foreground="#9CA3AF" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Ellipse Width="8" Height="8" Fill="#3B82F6" Margin="0,0,8,0" />
+                        <TextBlock x:Name="DeviceStatusText"
+                                   Text="Player 1: belum ada perangkat terhubung"
+                                   FontSize="12.5" FontWeight="SemiBold" Foreground="#D1D5DB" VerticalAlignment="Center" />
+                    </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                         <RadioButton x:Name="Slot1Radio" Content="P1" GroupName="TesterPlayerSlot" IsChecked="True"
-                                     Checked="SlotRadio_Checked" Margin="0,0,10,0" Foreground="#F3F4F6" FontWeight="SemiBold" />
+                                     Style="{StaticResource SlotPillRadio}" Checked="SlotRadio_Checked" Margin="0,0,6,0" />
                         <RadioButton x:Name="Slot2Radio" Content="P2" GroupName="TesterPlayerSlot"
-                                     Checked="SlotRadio_Checked" Margin="0,0,10,0" Foreground="#F3F4F6" FontWeight="SemiBold" />
+                                     Style="{StaticResource SlotPillRadio}" Checked="SlotRadio_Checked" Margin="0,0,6,0" />
                         <RadioButton x:Name="Slot3Radio" Content="P3" GroupName="TesterPlayerSlot"
-                                     Checked="SlotRadio_Checked" Margin="0,0,10,0" Foreground="#F3F4F6" FontWeight="SemiBold" />
+                                     Style="{StaticResource SlotPillRadio}" Checked="SlotRadio_Checked" Margin="0,0,6,0" />
                         <RadioButton x:Name="Slot4Radio" Content="P4" GroupName="TesterPlayerSlot"
-                                     Checked="SlotRadio_Checked" Foreground="#F3F4F6" FontWeight="SemiBold" />
+                                     Style="{StaticResource SlotPillRadio}" Checked="SlotRadio_Checked" />
                     </StackPanel>
                 </Grid>
 
@@ -44,34 +243,29 @@
                 <Grid Grid.Row="2">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" />
-                        <ColumnDefinition Width="180" />
-                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="175" />
+                        <ColumnDefinition Width="14" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock x:Name="ActivePresetLabel" Grid.Column="0" Text="Preset Aktif:"
-                               FontSize="12" Foreground="#9CA3AF" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <ComboBox x:Name="PresetComboBox" Grid.Column="1" SelectionChanged="PresetComboBox_SelectionChanged"
-                              Padding="8,5" FontSize="12.5" />
+                    <TextBlock x:Name="ActivePresetLabel" Grid.Column="0" Text="Preset Aktif"
+                               FontSize="11.5" FontWeight="SemiBold" Foreground="#9CA3AF" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <ComboBox x:Name="PresetComboBox" Grid.Column="1" Style="{StaticResource DarkComboBox}"
+                              SelectionChanged="PresetComboBox_SelectionChanged" />
 
-                    <TextBlock x:Name="PresetNameLabel" Grid.Column="3" Text="Nama Preset:"
-                               FontSize="12" Foreground="#9CA3AF" VerticalAlignment="Center" Margin="0,0,8,0" />
-                    <TextBox x:Name="PresetNameBox" Grid.Column="4" Padding="8,5" FontSize="12.5"
-                             Background="#0B0F17" Foreground="#F9FAFB" BorderBrush="#374151" BorderThickness="1"
-                             VerticalContentAlignment="Center" />
+                    <TextBlock x:Name="PresetNameLabel" Grid.Column="3" Text="Nama Preset"
+                               FontSize="11.5" FontWeight="SemiBold" Foreground="#9CA3AF" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="PresetNameBox" Grid.Column="4" Style="{StaticResource ModernTextBox}" />
 
                     <StackPanel Grid.Column="5" Orientation="Horizontal" Margin="10,0,0,0">
-                        <Button x:Name="SavePresetButton" Content="Simpan Preset" Click="SavePresetButton_Click"
-                                Padding="12,6" Margin="0,0,6,0" Background="#2563EB" Foreground="#FFFFFF"
-                                FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
-                        <Button x:Name="ResetPresetButton" Content="Reset" Click="ResetPresetButton_Click"
-                                Padding="10,6" Margin="0,0,6,0" Background="#1F2937" Foreground="#FBBF24"
-                                FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
-                        <Button x:Name="DeletePresetButton" Content="Hapus" Click="DeletePresetButton_Click"
-                                Padding="10,6" Background="#1F2937" Foreground="#F87171"
-                                FontWeight="SemiBold" FontSize="12" BorderThickness="0" Cursor="Hand" />
+                        <Button x:Name="SavePresetButton" Content="Simpan Preset" Style="{StaticResource ModernButton}"
+                                Click="SavePresetButton_Click" Margin="0,0,6,0" Background="#2563EB" />
+                        <Button x:Name="ResetPresetButton" Content="Reset" Style="{StaticResource ModernButton}"
+                                Click="ResetPresetButton_Click" Margin="0,0,6,0" Background="#1F2937" Foreground="#FBBF24" />
+                        <Button x:Name="DeletePresetButton" Content="Hapus" Style="{StaticResource ModernButton}"
+                                Click="DeletePresetButton_Click" Background="#1F2937" Foreground="#F87171" />
                     </StackPanel>
                 </Grid>
             </Grid>
@@ -86,7 +280,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Left: Live Visual Xbox 360 Controller -->
-            <Border Grid.Column="0" Background="#131924" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="14" Padding="18">
+            <Border Grid.Column="0" Background="#131924" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="12" Padding="18">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -104,22 +298,22 @@
 
                         <StackPanel Grid.Column="0">
                             <Grid Margin="0,0,0,4">
-                                <TextBlock Text="LT" FontSize="11.5" Foreground="#9CA3AF" HorizontalAlignment="Left" />
+                                <TextBlock Text="LT" FontSize="11.5" FontWeight="SemiBold" Foreground="#9CA3AF" HorizontalAlignment="Left" />
                                 <TextBlock x:Name="LtValueText" Text="0" FontSize="11.5" FontWeight="Bold" Foreground="#60A5FA" HorizontalAlignment="Right" />
                             </Grid>
                             <ProgressBar x:Name="LtBar" Minimum="0" Maximum="255" Height="8" Background="#1F2937" Foreground="#3B82F6" BorderThickness="0" Margin="0,0,0,8" />
-                            <Border x:Name="LbBorder" Background="#1F2937" CornerRadius="7" Padding="0,6">
+                            <Border x:Name="LbBorder" Background="#1F2937" CornerRadius="8" Padding="0,6">
                                 <TextBlock Text="LB" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#D1D5DB" FontSize="12" />
                             </Border>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
                             <Grid Margin="0,0,0,4">
-                                <TextBlock Text="RT" FontSize="11.5" Foreground="#9CA3AF" HorizontalAlignment="Left" />
+                                <TextBlock Text="RT" FontSize="11.5" FontWeight="SemiBold" Foreground="#9CA3AF" HorizontalAlignment="Left" />
                                 <TextBlock x:Name="RtValueText" Text="0" FontSize="11.5" FontWeight="Bold" Foreground="#60A5FA" HorizontalAlignment="Right" />
                             </Grid>
                             <ProgressBar x:Name="RtBar" Minimum="0" Maximum="255" Height="8" Background="#1F2937" Foreground="#3B82F6" BorderThickness="0" Margin="0,0,0,8" />
-                            <Border x:Name="RbBorder" Background="#1F2937" CornerRadius="7" Padding="0,6">
+                            <Border x:Name="RbBorder" Background="#1F2937" CornerRadius="8" Padding="0,6">
                                 <TextBlock Text="RB" HorizontalAlignment="Center" FontWeight="Bold" Foreground="#D1D5DB" FontSize="12" />
                             </Border>
                         </StackPanel>
@@ -156,17 +350,17 @@
                                     <ColumnDefinition Width="*" />
                                     <ColumnDefinition Width="*" />
                                 </Grid.ColumnDefinitions>
-                                <Border x:Name="DPadUpBorder" Grid.Row="0" Grid.Column="1" Background="#1F2937" CornerRadius="5" Margin="2">
+                                <Border x:Name="DPadUpBorder" Grid.Row="0" Grid.Column="1" Background="#1F2937" CornerRadius="6" Margin="2">
                                     <TextBlock Text="▲" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9CA3AF" FontSize="11" />
                                 </Border>
-                                <Border x:Name="DPadLeftBorder" Grid.Row="1" Grid.Column="0" Background="#1F2937" CornerRadius="5" Margin="2">
+                                <Border x:Name="DPadLeftBorder" Grid.Row="1" Grid.Column="0" Background="#1F2937" CornerRadius="6" Margin="2">
                                     <TextBlock Text="◀" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9CA3AF" FontSize="11" />
                                 </Border>
                                 <Border Grid.Row="1" Grid.Column="1" Background="#172030" CornerRadius="4" Margin="2" />
-                                <Border x:Name="DPadRightBorder" Grid.Row="1" Grid.Column="2" Background="#1F2937" CornerRadius="5" Margin="2">
+                                <Border x:Name="DPadRightBorder" Grid.Row="1" Grid.Column="2" Background="#1F2937" CornerRadius="6" Margin="2">
                                     <TextBlock Text="▶" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9CA3AF" FontSize="11" />
                                 </Border>
-                                <Border x:Name="DPadDownBorder" Grid.Row="2" Grid.Column="1" Background="#1F2937" CornerRadius="5" Margin="2">
+                                <Border x:Name="DPadDownBorder" Grid.Row="2" Grid.Column="1" Background="#1F2937" CornerRadius="6" Margin="2">
                                     <TextBlock Text="▼" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#9CA3AF" FontSize="11" />
                                 </Border>
                             </Grid>
@@ -175,18 +369,18 @@
                         <!-- Center: BACK / XBOX / START & Active Buttons -->
                         <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
                             <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,18">
-                                <Border x:Name="BackBorder" Background="#1F2937" CornerRadius="6" Padding="9,6" Margin="0,0,6,0">
+                                <Border x:Name="BackBorder" Background="#1F2937" CornerRadius="8" Padding="10,6" Margin="0,0,6,0">
                                     <TextBlock Text="BACK" FontSize="10.5" FontWeight="Bold" Foreground="#D1D5DB" />
                                 </Border>
                                 <Border x:Name="GuideBorder" Background="#1F2937" CornerRadius="18" Width="36" Height="36" Margin="0,0,6,0">
                                     <TextBlock Text="XBOX" FontSize="8.5" FontWeight="Bold" Foreground="#D1D5DB" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Border>
-                                <Border x:Name="StartBorder" Background="#1F2937" CornerRadius="6" Padding="9,6">
+                                <Border x:Name="StartBorder" Background="#1F2937" CornerRadius="8" Padding="10,6">
                                     <TextBlock Text="START" FontSize="10.5" FontWeight="Bold" Foreground="#D1D5DB" />
                                 </Border>
                             </StackPanel>
 
-                            <Border Background="#0B0F17" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="10" Padding="10,8" Width="165">
+                            <Border Background="#0B0F17" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="10" Padding="12,10" Width="168">
                                 <StackPanel>
                                     <TextBlock x:Name="ActiveLabel" Text="OUTPUT AKTIF" FontSize="10" FontWeight="SemiBold" Foreground="#6B7280" HorizontalAlignment="Center" />
                                     <TextBlock x:Name="ActiveButtonsText" Text="Idle" FontSize="12" FontWeight="Bold" Foreground="#34D399"
@@ -237,18 +431,18 @@
             </Border>
 
             <!-- Right: Input Modifier / Remapper -->
-            <Border Grid.Column="2" Background="#131924" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="14" Padding="14">
+            <Border Grid.Column="2" Background="#131924" BorderBrush="#1F2937" BorderThickness="1" CornerRadius="12" Padding="16">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <StackPanel>
                         <TextBlock x:Name="ModifierTitleText" Text="MODIFIKASI INPUT &amp; REMAPPING"
                                    FontSize="11" FontWeight="SemiBold" Foreground="#9CA3AF" Margin="0,0,0,10" />
 
-                        <CheckBox x:Name="InvertLeftYCheck" Content="Invert Analog Kiri Y" Foreground="#E5E7EB"
-                                  Margin="0,0,0,6" Checked="ModifierChanged" Unchecked="ModifierChanged" />
-                        <CheckBox x:Name="InvertRightYCheck" Content="Invert Analog Kanan Y" Foreground="#E5E7EB"
-                                  Margin="0,0,0,6" Checked="ModifierChanged" Unchecked="ModifierChanged" />
-                        <CheckBox x:Name="SwapSticksCheck" Content="Tukar Analog Kiri ↔ Kanan" Foreground="#E5E7EB"
-                                  Margin="0,0,0,10" Checked="ModifierChanged" Unchecked="ModifierChanged" />
+                        <CheckBox x:Name="InvertLeftYCheck" Content="Invert Analog Kiri Y" Style="{StaticResource ModernCheckBox}"
+                                  Margin="0,0,0,8" Checked="ModifierChanged" Unchecked="ModifierChanged" />
+                        <CheckBox x:Name="InvertRightYCheck" Content="Invert Analog Kanan Y" Style="{StaticResource ModernCheckBox}"
+                                  Margin="0,0,0,8" Checked="ModifierChanged" Unchecked="ModifierChanged" />
+                        <CheckBox x:Name="SwapSticksCheck" Content="Tukar Analog Kiri ↔ Kanan" Style="{StaticResource ModernCheckBox}"
+                                  Margin="0,0,0,12" Checked="ModifierChanged" Unchecked="ModifierChanged" />
 
                         <Grid Margin="0,0,0,4">
                             <TextBlock x:Name="DeadzoneLeftLabel" Text="Deadzone Analog Kiri" FontSize="11.5" Foreground="#D1D5DB" />
@@ -262,7 +456,7 @@
                             <TextBlock x:Name="DeadzoneRightValue" Text="0%" FontSize="11.5" FontWeight="Bold" Foreground="#60A5FA" HorizontalAlignment="Right" />
                         </Grid>
                         <Slider x:Name="DeadzoneRightSlider" Minimum="0" Maximum="40" TickFrequency="5" IsSnapToTickEnabled="True"
-                                ValueChanged="DeadzoneSlider_ValueChanged" Margin="0,0,0,12" />
+                                ValueChanged="DeadzoneSlider_ValueChanged" Margin="0,0,0,14" />
 
                         <TextBlock x:Name="ButtonMapTitleText" Text="MAPPING TOMBOL (HP → XBOX)"
                                    FontSize="11" FontWeight="SemiBold" Foreground="#9CA3AF" Margin="0,0,0,8" />

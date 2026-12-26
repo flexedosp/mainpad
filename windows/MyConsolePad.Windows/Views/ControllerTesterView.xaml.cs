@@ -109,8 +109,7 @@ public partial class ControllerTesterView : UserControl
             {
                 ItemsSource = targetOptions,
                 SelectedItem = srcBtn.ToString(),
-                FontSize = 12,
-                Padding = new Thickness(6, 4, 6, 4)
+                Style = (Style)FindResource("DarkComboBox")
             };
             combo.SelectionChanged += (_, _) => ApplyEditorChangesToLiveHost();
             Grid.SetColumn(combo, 1);
