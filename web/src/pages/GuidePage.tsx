@@ -43,7 +43,7 @@ export default function GuidePage({ lang, onBackHome }: GuidePageProps) {
                   <h2>{t.winTitle}</h2>
                 </div>
               </div>
-              <a href="/installer/MainPadSetup.exe" download className="btn btn-primary">
+              <a href="/installer/MainPadSetup-1.1.0.exe" download className="btn btn-primary">
                 <Download size={16} />
                 {t.winDownload}
               </a>
@@ -105,7 +105,7 @@ export default function GuidePage({ lang, onBackHome }: GuidePageProps) {
                   <h2>{t.androidTitle}</h2>
                 </div>
               </div>
-              <a href="/installer/Main%20Pad-beta.apk" download className="btn btn-primary">
+              <a href="/installer/MainPad-1.1.0-beta.apk" download className="btn btn-primary">
                 <Download size={16} />
                 {t.androidDownload}
               </a>

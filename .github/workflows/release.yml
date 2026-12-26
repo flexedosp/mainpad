@@ -38,7 +38,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: windows-installer
-          path: windows/publish/MainPadSetup.exe
+          path: windows/publish/MainPadSetup-*.exe
 
   build-linux:
     runs-on: ubuntu-latest
@@ -95,7 +95,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: "android/app/build/outputs/apk/debug/Main Pad-beta.apk"
+          path: "android/app/build/outputs/apk/debug/MainPad-*.apk"
 
   publish-release:
     needs: [build-windows, build-linux, build-android]

@@ -23,4 +23,10 @@ dotnet publish (Join-Path $installerDir "MyConsolePad.Installer.csproj") `
     -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
     -o $publishDir
 
-Write-Output "Installer siap: $(Join-Path $publishDir 'MainPadSetup.exe')"
+$versionMatch = Select-String -Path (Join-Path $installerDir "InstallerEngine.cs") -Pattern 'AppVersion\s*=\s*"([^"]+)"'
+$appVersion = if ($versionMatch) { $versionMatch.Matches[0].Groups[1].Value } else { "1.1.0" }
+$baseSetup = Join-Path $publishDir "MainPadSetup.exe"
+$versionedSetup = Join-Path $publishDir "MainPadSetup-$appVersion.exe"
+Copy-Item -Force $baseSetup $versionedSetup
+
+Write-Output "Installer siap: $versionedSetup"

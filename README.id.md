@@ -71,12 +71,12 @@
 ## Cara Instalasi & Penggunaan
 
 Unduh installer versi terbaru dari **[GitHub Releases (Latest)](https://github.com/flexedosp/mainpad/releases/latest)**:
-- **Windows:** [MainPadSetup.exe](https://github.com/flexedosp/mainpad/releases/latest/download/MainPadSetup.exe)
+- **Windows:** [MainPadSetup-1.1.0.exe](https://github.com/flexedosp/mainpad/releases/latest/download/MainPadSetup-1.1.0.exe)
 - **Linux (Ubuntu/Debian):** [mainpad_1.0.1_amd64.deb](https://github.com/flexedosp/mainpad/releases/latest/download/mainpad_1.0.1_amd64.deb)
-- **Android:** [Main.Pad-beta.apk](https://github.com/flexedosp/mainpad/releases/latest/download/Main.Pad-beta.apk)
+- **Android:** [MainPad-1.1.0-beta.apk](https://github.com/flexedosp/mainpad/releases/latest/download/MainPad-1.1.0-beta.apk)
 
 ### 1. Windows
-1. Jalankan **`MainPadSetup.exe`**.
+1. Jalankan **`MainPadSetup-1.1.0.exe`**.
 2. Jika driver **ViGEmBus** belum terpasang, klik **Install ViGEmBus** di dalam aplikasi untuk mengunduh dan memasangnya secara otomatis.
 3. Pastikan HP dan PC berada di Wi-Fi yang sama (atau klik **Nyalakan Hotspot** di MainPad).
 

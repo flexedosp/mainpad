@@ -11,9 +11,9 @@ android {
         applicationId = "com.myconsolepad.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.0.3"
-        base.archivesName.set("Main Pad")
+        versionCode = 4
+        versionName = "1.1.0"
+        base.archivesName.set("MainPad-1.1.0")
     }
 
     buildTypes {
@@ -40,7 +40,7 @@ android {
         outputs.all {
             val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
             val suffix = if (variant.buildType.name == "debug") "beta" else variant.buildType.name
-            output.outputFileName = "Main Pad-$suffix.apk"
+            output.outputFileName = "MainPad-${variant.versionName}-$suffix.apk"
         }
     }
 }
