@@ -20,7 +20,7 @@
 
             <TextBlock Text="MainPad" FontSize="22" FontWeight="Bold" Foreground="#F9FAFB"
                        HorizontalAlignment="Center" />
-            <TextBlock Text="Versi 1.0.2  •  by Flex Bro" FontSize="12.5" FontWeight="SemiBold"
+            <TextBlock Text="Versi 1.0.3  •  by Flex Bro" FontSize="12.5" FontWeight="SemiBold"
                        Foreground="#60A5FA" HorizontalAlignment="Center" Margin="0,3,0,14" />
 
             <Border Background="#131924" BorderBrush="#1F2937" BorderThickness="1"

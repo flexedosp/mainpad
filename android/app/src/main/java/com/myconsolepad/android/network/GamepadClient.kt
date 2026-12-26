@@ -1,5 +1,8 @@
 package com.myconsolepad.android.network
 
+import android.content.Context
+import android.net.wifi.WifiManager
+import android.os.Build
 import com.myconsolepad.android.protocol.DiscoveredServer
 import com.myconsolepad.android.protocol.GamepadProtocol
 import com.myconsolepad.android.protocol.GamepadState
@@ -18,14 +21,17 @@ import java.net.DatagramSocket
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.NetworkInterface
+import java.net.SocketTimeoutException
 import java.util.concurrent.atomic.AtomicInteger
 
 class GamepadClient(
+    private val context: Context? = null,
     private val onRumble: (largeMotor: Int, smallMotor: Int) -> Unit,
     private val onDisconnected: (reason: String) -> Unit
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var socket: DatagramSocket? = null
+    private var wifiLock: WifiManager.WifiLock? = null
     private var targetAddress: InetAddress? = null
     private var targetPort: Int = GamepadProtocol.DEFAULT_GAMEPAD_PORT
     private var receiveJob: Job? = null
@@ -60,24 +66,34 @@ class GamepadClient(
                 val request = GamepadProtocol.buildDiscoveryRequest()
                 val subnetBroadcasts = getSubnetBroadcastAddresses()
                 val targets = (listOf("255.255.255.255") + subnetBroadcasts + extraTargets).distinct()
-                for (host in targets) {
-                    try {
-                        discoverySocket.send(
-                            DatagramPacket(
-                                request,
-                                request.size,
-                                InetAddress.getByName(host),
-                                GamepadProtocol.DEFAULT_DISCOVERY_PORT
+
+                fun sendDiscoveryBurst() {
+                    for (host in targets) {
+                        try {
+                            discoverySocket.send(
+                                DatagramPacket(
+                                    request,
+                                    request.size,
+                                    InetAddress.getByName(host),
+                                    GamepadProtocol.DEFAULT_DISCOVERY_PORT
+                                )
                             )
-                        )
-                    } catch (_: Exception) {
-                        // Ignore unreachable target host.
+                        } catch (_: Exception) {
+                            // Ignore unreachable target host.
+                        }
                     }
                 }
+
+                sendDiscoveryBurst()
+                var rebroadcastAt = System.currentTimeMillis() + 450L
 
                 val deadline = System.currentTimeMillis() + timeoutMs
                 val buffer = ByteArray(256)
                 while (System.currentTimeMillis() < deadline) {
+                    if (rebroadcastAt > 0L && System.currentTimeMillis() >= rebroadcastAt) {
+                        sendDiscoveryBurst()
+                        rebroadcastAt = 0L
+                    }
                     try {
                         val incoming = DatagramPacket(buffer, buffer.size)
                         discoverySocket.receive(incoming)
@@ -110,7 +126,7 @@ class GamepadClient(
 
         val address = InetAddress.getByName(hostIp)
         val udpSocket = DatagramSocket().apply {
-            soTimeout = 2000
+            soTimeout = 450
         }
 
         val handshake = GamepadProtocol.buildHandshake(
@@ -119,7 +135,8 @@ class GamepadClient(
             deviceId = deviceId,
             deviceName = deviceName
         )
-        udpSocket.send(DatagramPacket(handshake, handshake.size, InetSocketAddress(address, port)))
+        val handshakeTarget = InetSocketAddress(address, port)
+        udpSocket.send(DatagramPacket(handshake, handshake.size, handshakeTarget))
 
         val ackBuf = ByteArray(16)
         val ackPacket = DatagramPacket(ackBuf, ackBuf.size)
@@ -135,6 +152,13 @@ class GamepadClient(
                 }
                 if (ackPacket.length > 0) {
                     lastByte = ackBuf[0].toInt() and 0xFF
+                }
+            } catch (_: SocketTimeoutException) {
+                // Retry handshake on transient UDP packet loss during Wi-Fi connect.
+                try {
+                    udpSocket.send(DatagramPacket(handshake, handshake.size, handshakeTarget))
+                } catch (_: Exception) {
+                    // Continue until deadline.
                 }
             } catch (ex: Exception) {
                 udpSocket.close()
@@ -158,6 +182,7 @@ class GamepadClient(
         udpSocket.soTimeout = 0
         intentionallyClosed = false
         socket = udpSocket
+        acquireWifiLock()
         targetAddress = address
         targetPort = port
         assignedSlot = slot
@@ -168,7 +193,9 @@ class GamepadClient(
         inputChannel = channel
 
         receiveJob = scope.launch { receiveLoop(udpSocket) }
-        heartbeatJob = scope.launch { heartbeatLoop(udpSocket, address, port, batteryProvider) }
+        heartbeatJob = scope.launch {
+            heartbeatLoop(udpSocket, address, port, handshake, batteryProvider)
+        }
         sendJob = scope.launch { sendLoop(udpSocket, address, port, channel) }
         slot
     }
@@ -211,6 +238,7 @@ class GamepadClient(
         sendJob = null
         receiveJob = null
         heartbeatJob = null
+        releaseWifiLock()
 
         if (currentSocket != null) {
             if (sendBye && address != null) {
@@ -275,10 +303,12 @@ class GamepadClient(
         udpSocket: DatagramSocket,
         address: InetAddress,
         port: Int,
+        reconnectHandshake: ByteArray,
         batteryProvider: () -> Byte
     ) {
         while (scope.isActive && !udpSocket.isClosed) {
-            if (System.currentTimeMillis() - lastServerSeenMs > 8000L) {
+            val silentMs = System.currentTimeMillis() - lastServerSeenMs
+            if (silentMs > 12000L) {
                 disconnect(sendBye = false)
                 withContext(Dispatchers.Main) {
                     onDisconnected("PC tidak merespons (timeout).")
@@ -287,6 +317,10 @@ class GamepadClient(
             }
 
             try {
+                if (silentMs >= 3500L) {
+                    // Attempt silent re-handshake in case Wi-Fi dropped or host restarted.
+                    udpSocket.send(DatagramPacket(reconnectHandshake, reconnectHandshake.size, address, port))
+                }
                 val hb = GamepadProtocol.buildHeartbeat(
                     batteryPercent = batteryProvider(),
                     timestampMs = System.currentTimeMillis()
@@ -296,6 +330,38 @@ class GamepadClient(
                 // Ignore transient heartbeat errors.
             }
             delay(500)
+        }
+    }
+
+    private fun acquireWifiLock() {
+        val appContext = context?.applicationContext ?: return
+        try {
+            val wifiManager = appContext.getSystemService(Context.WIFI_SERVICE) as? WifiManager ?: return
+            val mode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                WifiManager.WIFI_MODE_FULL_LOW_LATENCY
+            } else {
+                @Suppress("DEPRECATION")
+                WifiManager.WIFI_MODE_FULL_HIGH_PERF
+            }
+            val lock = wifiManager.createWifiLock(mode, "MainPad:LowLatencyLock").apply {
+                setReferenceCounted(false)
+                acquire()
+            }
+            wifiLock = lock
+        } catch (_: Exception) {
+            // Best-effort lock; continue even if OEM restricts Wi-Fi locks.
+        }
+    }
+
+    private fun releaseWifiLock() {
+        try {
+            if (wifiLock?.isHeld == true) {
+                wifiLock?.release()
+            }
+        } catch (_: Exception) {
+            // Ignore release errors.
+        } finally {
+            wifiLock = null
         }
     }
 

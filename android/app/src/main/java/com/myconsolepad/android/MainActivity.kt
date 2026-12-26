@@ -89,6 +89,7 @@ class MainActivity : AppCompatActivity() {
             ?: "android-${Build.MODEL}"
 
         client = GamepadClient(
+            context = applicationContext,
             onRumble = { large, small -> triggerRumble(large, small) },
             onDisconnected = { reason -> showConnectScreen(reason) }
         )

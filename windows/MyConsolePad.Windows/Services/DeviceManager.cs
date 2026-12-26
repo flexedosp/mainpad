@@ -37,7 +37,7 @@ public sealed class DeviceManager : IDisposable
     public DeviceManager(IVirtualControllerFactory controllerFactory, TimeSpan? deviceTimeout = null)
     {
         _controllerFactory = controllerFactory;
-        _deviceTimeout = deviceTimeout ?? TimeSpan.FromSeconds(6);
+        _deviceTimeout = deviceTimeout ?? TimeSpan.FromSeconds(12);
     }
 
     public IReadOnlyList<ConnectedDevice> GetConnectedDevices()

@@ -370,7 +370,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="container">
-          MainPad v1.0.2 &bull; {t.footer} <strong>Flex Bro</strong>
+          MainPad v1.0.3 &bull; {t.footer} <strong>Flex Bro</strong>
         </div>
       </footer>
     </>

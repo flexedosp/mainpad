@@ -10,7 +10,7 @@ public sealed record ExistingInstallInfo(bool IsInstalled, string? InstalledVers
 
 public static class InstallerEngine
 {
-    public const string AppVersion = "1.0.2";
+    public const string AppVersion = "1.0.3";
     private const string UninstallSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\MainPad";
 
     public static string GetInstallDirectory() =>
