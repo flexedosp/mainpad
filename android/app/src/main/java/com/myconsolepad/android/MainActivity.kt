@@ -2,9 +2,12 @@ package com.myconsolepad.android
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.net.wifi.WifiManager
 import android.os.BatteryManager
 import android.os.Build
@@ -23,8 +26,10 @@ import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.TextView
+import java.net.NetworkInterface
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.WindowCompat
@@ -48,7 +53,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var connectedBadgeText: TextView
     private lateinit var discoveredListContainer: LinearLayout
     private lateinit var ipEditText: EditText
+    private lateinit var transportGroup: RadioGroup
     private lateinit var radioUsb: RadioButton
+    private lateinit var usbStatusText: TextView
     private lateinit var scanButton: Button
     private lateinit var connectManualButton: Button
     private lateinit var settingsButton: Button
@@ -62,6 +69,13 @@ class MainActivity : AppCompatActivity() {
     private lateinit var deviceId: String
     private var hardwareState = GamepadState()
     private var wifiLock: WifiManager.WifiLock? = null
+    private var usbReceiverRegistered = false
+
+    private val usbStateReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            updateUsbStatusUi(intent)
+        }
+    }
 
     @SuppressLint("HardwareIds")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -76,7 +90,9 @@ class MainActivity : AppCompatActivity() {
         connectedBadgeText = findViewById(R.id.connectedBadgeText)
         discoveredListContainer = findViewById(R.id.discoveredListContainer)
         ipEditText = findViewById(R.id.ipEditText)
+        transportGroup = findViewById(R.id.transportGroup)
         radioUsb = findViewById(R.id.radioUsb)
+        usbStatusText = findViewById(R.id.usbStatusText)
         scanButton = findViewById(R.id.scanButton)
         connectManualButton = findViewById(R.id.connectManualButton)
         settingsButton = findViewById(R.id.settingsButton)
@@ -112,6 +128,9 @@ class MainActivity : AppCompatActivity() {
         scaleUpButton.setOnClickListener { gamepadView.adjustSelectedScale(0.1f) }
 
         scanButton.setOnClickListener { scanForServers() }
+        transportGroup.setOnCheckedChangeListener { _, _ ->
+            updateTransportUi()
+        }
         connectManualButton.setOnClickListener {
             val ip = ipEditText.text.toString().trim()
             if (ip.isEmpty()) {
@@ -455,10 +474,113 @@ class MainActivity : AppCompatActivity() {
         }
         resetLayoutButton.text = AppStrings.t("Reset", "Reset")
         if (!client.isConnected) {
-            statusText.text = AppStrings.t(
-                "Pilih PC di jaringan yang sama atau masukkan IP manual.",
-                "Choose a PC on the same network or enter IP manually."
-            )
+            updateTransportUi()
+        } else {
+            updateUsbStatusUi()
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!usbReceiverRegistered) {
+            val filter = IntentFilter("android.hardware.usb.action.USB_STATE")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(usbStateReceiver, filter, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                @Suppress("DEPRECATION")
+                registerReceiver(usbStateReceiver, filter)
+            }
+            usbReceiverRegistered = true
+        }
+        updateUsbStatusUi()
+    }
+
+    override fun onPause() {
+        if (usbReceiverRegistered) {
+            try {
+                unregisterReceiver(usbStateReceiver)
+            } catch (_: Exception) {
+                // Ignore if already unregistered.
+            }
+            usbReceiverRegistered = false
+        }
+        super.onPause()
+    }
+
+    private fun updateTransportUi() {
+        val isUsbMode = radioUsb.isChecked
+        scanButton.visibility = if (isUsbMode) View.GONE else View.VISIBLE
+        discoveredListContainer.visibility = if (isUsbMode) View.GONE else View.VISIBLE
+        usbStatusText.visibility = if (isUsbMode) View.VISIBLE else View.GONE
+
+        if (!client.isConnected) {
+            statusText.text = if (isUsbMode) {
+                AppStrings.t(
+                    "Mode USB Tethering: masukkan IP PC (atau 192.168.42.x) lalu ketuk Hubungkan.",
+                    "USB Tethering mode: enter PC IP and tap Connect."
+                )
+            } else {
+                AppStrings.t(
+                    "Pilih PC di jaringan yang sama atau masukkan IP manual.",
+                    "Choose a PC on the same network or enter IP manually."
+                )
+            }
+        }
+        if (isUsbMode) {
+            updateUsbStatusUi()
+        }
+    }
+
+    private fun updateUsbStatusUi(stickyIntent: Intent? = null) {
+        val intent = stickyIntent ?: registerReceiver(
+            null,
+            IntentFilter("android.hardware.usb.action.USB_STATE")
+        )
+        val usbConnected = intent?.getBooleanExtra("connected", false) == true
+        val rndisActive = intent?.getBooleanExtra("rndis", false) == true ||
+            intent?.getBooleanExtra("ncm", false) == true ||
+            hasActiveUsbNetworkInterface()
+
+        when {
+            rndisActive -> {
+                usbStatusText.text = AppStrings.t(
+                    "● Kabel USB & USB Tethering terhubung",
+                    "● USB Cable & USB Tethering connected"
+                )
+                usbStatusText.setTextColor(Color.parseColor("#34D399"))
+            }
+            usbConnected -> {
+                usbStatusText.text = AppStrings.t(
+                    "● Kabel USB terhubung (aktifkan USB Tethering di Pengaturan HP)",
+                    "● USB Cable connected (enable USB Tethering in Phone Settings)"
+                )
+                usbStatusText.setTextColor(Color.parseColor("#FBBF24"))
+            }
+            else -> {
+                usbStatusText.text = AppStrings.t(
+                    "● Kabel USB belum terhubung",
+                    "● USB Cable not connected"
+                )
+                usbStatusText.setTextColor(Color.parseColor("#F87171"))
+            }
+        }
+    }
+
+    private fun hasActiveUsbNetworkInterface(): Boolean {
+        return try {
+            val interfaces = NetworkInterface.getNetworkInterfaces() ?: return false
+            for (ni in interfaces) {
+                if (!ni.isUp || ni.isLoopback) continue
+                val name = ni.name.lowercase()
+                if (name.startsWith("rndis") || name.startsWith("usb") || name.startsWith("ncm")) {
+                    if (ni.inetAddresses.hasMoreElements()) {
+                        return true
+                    }
+                }
+            }
+            false
+        } catch (_: Exception) {
+            false
         }
     }
 

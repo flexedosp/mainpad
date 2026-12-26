@@ -177,6 +177,20 @@
                     android:text="Cari PC Otomatis" />
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/usbStatusText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:background="#131924"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="8dp"
+                android:text="Kabel USB belum terhubung"
+                android:textColor="#F87171"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
             <LinearLayout
                 android:id="@+id/discoveredListContainer"
                 android:layout_width="match_parent"
