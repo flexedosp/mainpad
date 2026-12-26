@@ -26,6 +26,7 @@ public sealed class DeviceManager : IDisposable
 
     private readonly IVirtualControllerFactory _controllerFactory;
     private readonly TimeSpan _deviceTimeout;
+    private readonly PresetService? _presetService;
     private readonly object _lock = new();
     private readonly ConcurrentDictionary<string, DeviceSession> _sessionsById = new();
     private readonly ConcurrentDictionary<IPEndPoint, string> _deviceIdByEndpoint = new();
@@ -34,10 +35,14 @@ public sealed class DeviceManager : IDisposable
     public event Action<ConnectedDevice>? DeviceDisconnected;
     public event Action<IPEndPoint, byte, byte>? RumbleTriggered;
 
-    public DeviceManager(IVirtualControllerFactory controllerFactory, TimeSpan? deviceTimeout = null)
+    public DeviceManager(
+        IVirtualControllerFactory controllerFactory,
+        TimeSpan? deviceTimeout = null,
+        PresetService? presetService = null)
     {
         _controllerFactory = controllerFactory;
         _deviceTimeout = deviceTimeout ?? TimeSpan.FromSeconds(12);
+        _presetService = presetService;
     }
 
     public IReadOnlyList<ConnectedDevice> GetConnectedDevices()
@@ -125,14 +130,19 @@ public sealed class DeviceManager : IDisposable
             return false;
         }
 
+        InputPacket mappedInput = _presetService is not null
+            ? _presetService.TransformInput(in input)
+            : input;
+
         session.LastSequence = input.SequenceNumber;
         session.Device.LastSeenUtc = utcNow;
+        session.Device.UpdateLastInput(in mappedInput);
         Interlocked.Increment(ref session.Device.PendingPacketCount);
-        session.Device.PendingButtonsSummary = input.Buttons == XboxButtonMask.None
+        session.Device.PendingButtonsSummary = mappedInput.Buttons == XboxButtonMask.None
             ? "Idle"
-            : input.Buttons.ToString();
+            : mappedInput.Buttons.ToString();
 
-        session.Controller?.SubmitInput(in input);
+        session.Controller?.SubmitInput(in mappedInput);
         return true;
     }
 

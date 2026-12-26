@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:views="clr-namespace:MyConsolePad.Windows.Views"
         mc:Ignorable="d"
         Title="MainPad"
         Icon="Assets/app.ico"
@@ -58,9 +59,7 @@
     <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- Header -->
@@ -88,6 +87,14 @@
                                    FontSize="12" FontWeight="Medium" Foreground="#D1D5DB" />
                     </StackPanel>
                 </Border>
+                <Button x:Name="TesterButton" Style="{StaticResource ModernButton}"
+                        Background="#1E293B" Padding="12,7" Margin="0,0,8,0"
+                        Click="TesterButton_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Width="8" Height="8" Fill="#60A5FA" Margin="0,0,6,0" />
+                        <TextBlock x:Name="TesterButtonText" Text="Controller Tester" Foreground="#60A5FA" />
+                    </StackPanel>
+                </Button>
                 <Button x:Name="SettingsButton" Style="{StaticResource ModernButton}"
                         Background="#131924" Padding="12,7"
                         Click="SettingsButton_Click">
@@ -100,8 +107,16 @@
             </StackPanel>
         </Grid>
 
+        <!-- Dashboard View -->
+        <Grid x:Name="DashboardGrid" Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
         <!-- Status Cards -->
-        <Grid Grid.Row="1" Margin="0,0,0,18">
+        <Grid Grid.Row="0" Margin="0,0,0,18">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="14" />
@@ -171,7 +186,7 @@
         </Grid>
 
         <!-- Device Detector Card -->
-        <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -278,7 +293,7 @@
         </Border>
 
         <!-- Footer Controls -->
-        <StackPanel Grid.Row="3" Margin="0,14,0,0">
+        <StackPanel Grid.Row="2" Margin="0,14,0,0">
             <TextBlock x:Name="FooterHintText" Text="Otomatis terputus jika tidak ada sinyal heartbeat selama 6 detik."
                        FontSize="11.5" Foreground="#6B7280" Margin="0,0,0,10" />
 
@@ -303,5 +318,9 @@
                 </Button>
             </StackPanel>
         </StackPanel>
+        </Grid>
+
+        <!-- In-Window Controller Tester & Preset Page -->
+        <views:ControllerTesterView x:Name="TesterView" Grid.Row="1" Visibility="Collapsed" />
     </Grid>
 </Window>

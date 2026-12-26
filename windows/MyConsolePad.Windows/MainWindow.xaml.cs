@@ -16,6 +16,7 @@ namespace MyConsolePad.Windows;
 public partial class MainWindow : Window
 {
     private readonly IVirtualControllerFactory _controllerFactory;
+    private readonly PresetService _presetService;
     private readonly DeviceManager _deviceManager;
     private readonly UdpGamepadServer _server;
     private readonly ViGEmInstallerService _installerService = new();
@@ -27,15 +28,18 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<ConnectedDevice> _devices = [];
     private int _simCounter;
     private bool _isExiting;
+    private bool _isTesterPageOpen;
 
     public MainWindow()
     {
         InitializeComponent();
 
         _controllerFactory = new ViGEmControllerFactory();
-        _deviceManager = new DeviceManager(_controllerFactory);
+        _presetService = new PresetService();
+        _deviceManager = new DeviceManager(_controllerFactory, presetService: _presetService);
         _server = new UdpGamepadServer(_deviceManager);
         _trayIconService = new TrayIconService();
+        TesterView.Initialize(_deviceManager, _presetService);
 
         _trayIconService.OpenRequested += () => Dispatcher.Invoke(RestoreFromTray);
         _trayIconService.QuitRequested += () => Dispatcher.Invoke(QuitApplication);
@@ -221,6 +225,21 @@ public partial class MainWindow : Window
         }
     }
 
+    private void TesterButton_Click(object sender, RoutedEventArgs e)
+    {
+        _isTesterPageOpen = !_isTesterPageOpen;
+        DashboardGrid.Visibility = _isTesterPageOpen ? Visibility.Collapsed : Visibility.Visible;
+        TesterView.Visibility = _isTesterPageOpen ? Visibility.Visible : Visibility.Collapsed;
+        UpdateTesterButtonLabel();
+    }
+
+    private void UpdateTesterButtonLabel()
+    {
+        TesterButtonText.Text = _isTesterPageOpen
+            ? LocalizationService.T("← Kembali ke Dashboard", "← Back to Dashboard")
+            : LocalizationService.T("Controller Tester & Preset", "Controller Tester & Presets");
+    }
+
     private void SettingsButton_Click(object sender, RoutedEventArgs e)
     {
         var settings = new SettingsWindow { Owner = this };
@@ -236,6 +255,8 @@ public partial class MainWindow : Window
             "Virtual Xbox Controller dari Android",
             "Android Virtual Xbox Controller");
         SettingsText.Text = LocalizationService.T("Pengaturan", "Settings");
+        UpdateTesterButtonLabel();
+        TesterView.ApplyLanguage();
         NetworkCardTitle.Text = LocalizationService.T("ALAMAT PC & HOTSPOT", "PC ADDRESS & HOTSPOT");
         DriverCardTitle.Text = LocalizationService.T("DRIVER XBOX (VIGEMBUS)", "XBOX DRIVER (VIGEMBUS)");
         ConnectedDevicesTitle.Text = LocalizationService.T("PERANGKAT TERHUBUNG", "CONNECTED DEVICES");

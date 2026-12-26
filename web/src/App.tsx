@@ -31,7 +31,7 @@ const platformMeta = [
     icon: Laptop,
     name: 'Windows',
     isController: false,
-    downloadHref: '/installer/MainPadSetup-1.1.0.exe',
+    downloadHref: '/installer/MainPadSetup-1.2.0.exe',
   },
   {
     icon: Monitor,
@@ -43,7 +43,7 @@ const platformMeta = [
     icon: Smartphone,
     name: 'Android',
     isController: true,
-    downloadHref: '/installer/MainPad-1.1.0-beta.apk',
+    downloadHref: '/installer/MainPad-1.2.0-beta.apk',
   },
 ]
 
@@ -370,7 +370,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="container">
-          MainPad v1.1.0 &bull; {t.footer} <strong>Flex Bro</strong>
+          MainPad v1.2.0 &bull; {t.footer} <strong>Flex Bro</strong>
         </div>
       </footer>
     </>

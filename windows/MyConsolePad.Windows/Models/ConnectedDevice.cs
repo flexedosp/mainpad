@@ -17,6 +17,8 @@ public sealed class ConnectedDevice : INotifyPropertyChanged
     private long _packetCount;
     private DateTime _lastSeenUtc;
     private string _lastButtonsSummary = "Idle";
+    private readonly object _inputLock = new();
+    private InputPacket _lastInput;
 
     public required string DeviceId { get; init; }
 
@@ -117,6 +119,22 @@ public sealed class ConnectedDevice : INotifyPropertyChanged
 
     public long PendingPacketCount;
     public string PendingButtonsSummary = "Idle";
+
+    public void UpdateLastInput(in InputPacket input)
+    {
+        lock (_inputLock)
+        {
+            _lastInput = input;
+        }
+    }
+
+    public InputPacket GetLastInput()
+    {
+        lock (_inputLock)
+        {
+            return _lastInput;
+        }
+    }
 
     public void FlushUiSnapshot()
     {

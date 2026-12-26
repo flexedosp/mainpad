@@ -71,12 +71,12 @@
 ## Installation & Usage
 
 Download the latest installers from **[GitHub Releases (Latest)](https://github.com/flexedosp/mainpad/releases/latest)**:
-- **Windows:** [MainPadSetup-1.1.0.exe](https://github.com/flexedosp/mainpad/releases/latest/download/MainPadSetup-1.1.0.exe)
+- **Windows:** [MainPadSetup-1.2.0.exe](https://github.com/flexedosp/mainpad/releases/latest/download/MainPadSetup-1.2.0.exe)
 - **Linux (Ubuntu/Debian):** [mainpad_1.0.1_amd64.deb](https://github.com/flexedosp/mainpad/releases/latest/download/mainpad_1.0.1_amd64.deb)
-- **Android:** [MainPad-1.1.0-beta.apk](https://github.com/flexedosp/mainpad/releases/latest/download/MainPad-1.1.0-beta.apk)
+- **Android:** [MainPad-1.2.0-beta.apk](https://github.com/flexedosp/mainpad/releases/latest/download/MainPad-1.2.0-beta.apk)
 
 ### 1. Windows
-1. Run **`MainPadSetup-1.1.0.exe`**.
+1. Run **`MainPadSetup-1.2.0.exe`**.
 2. If **ViGEmBus** is not installed yet, click **Install ViGEmBus** inside MainPad to download and install it automatically.
 3. Connect your phone and PC to the same Wi-Fi (or click **Turn On Hotspot** in MainPad).
 

@@ -11,9 +11,9 @@ android {
         applicationId = "com.myconsolepad.android"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.1.0"
-        base.archivesName.set("MainPad-1.1.0")
+        versionCode = 5
+        versionName = "1.2.0"
+        base.archivesName.set("MainPad-1.2.0")
     }
 
     buildTypes {

@@ -84,9 +84,9 @@ export const translations = {
       subtitle:
         'Ikuti langkah-langkah berikut untuk memasang MainPad di PC (Windows / Linux) dan HP Android Anda hingga siap bermain di Steam, Roblox, maupun emulator.',
       winTitle: '1. Instalasi di Windows',
-      winDownload: 'Download MainPadSetup-1.1.0.exe',
+      winDownload: 'Download MainPadSetup-1.2.0.exe',
       winSteps: [
-        'Jalankan MainPadSetup-1.1.0.exe lalu klik Install Sekarang. Installer otomatis memasang aplikasi, membuat shortcut Desktop/Start Menu, dan membuka Windows Firewall permanen untuk port UDP 39515 & 39516 (Public & Private) sehingga tidak perlu Run as Administrator setiap kali main.',
+        'Jalankan MainPadSetup-1.2.0.exe lalu klik Install Sekarang. Installer otomatis memasang aplikasi, membuat shortcut Desktop/Start Menu, dan membuka Windows Firewall permanen untuk port UDP 39515 & 39516 (Public & Private) sehingga tidak perlu Run as Administrator setiap kali main.',
         'Jika memakai versi portabel atau HP gagal terdeteksi, buka Settings di MainPad Windows lalu klik tombol Buka Firewall (1x Admin untuk UDP 39515–39516) cukup sekali saja.',
         'Saat MainPad terbuka, cek kartu DRIVER XBOX (VIGEMBUS). Jika belum terpasang, klik Install ViGEmBus agar driver diunduh dan dipasang otomatis.',
         'Jika tidak ada jaringan Wi-Fi, klik Nyalakan Hotspot untuk membuat Wi-Fi bernama MainPad-<NamaPC> beserta password-nya.',
@@ -100,9 +100,9 @@ export const translations = {
         'Jalankan mainpad dari terminal atau menu aplikasi (tambahkan --hotspot untuk menyalakan hotspot otomatis lewat nmcli).',
       ],
       androidTitle: '3. Instalasi & Koneksi di HP Android',
-      androidDownload: 'Download MainPad-1.1.0-beta.apk',
+      androidDownload: 'Download MainPad-1.2.0-beta.apk',
       androidSteps: [
-        'Install MainPad-1.1.0-beta.apk di HP Android (Android 8.0 Oreo ke atas).',
+        'Install MainPad-1.2.0-beta.apk di HP Android (Android 8.0 Oreo ke atas).',
         'Pastikan HP dan PC berada di Wi-Fi yang sama, tersambung ke Hotspot MainPad dari PC, atau gunakan kabel USB Tethering.',
         'Buka MainPad di HP, lalu ketuk Cari PC Otomatis (atau masukkan alamat IP PC secara manual) untuk langsung masuk ke layar gamepad.',
         'Catatan Izin Lokasi: Jika Android meminta izin Lokasi / Wi-Fi sekitar, itu hanya dipakai untuk mendeteksi nama Hotspot MainPad-* dari PC (bukan melacak GPS). Jika ditolak pun, aplikasi tetap bisa tersambung normal di Wi-Fi yang sama.',
@@ -205,9 +205,9 @@ export const translations = {
       subtitle:
         'Follow these steps to install MainPad on your PC (Windows / Linux) and Android phone so you are ready to play Steam, Roblox, and emulators.',
       winTitle: '1. Installing on Windows',
-      winDownload: 'Download MainPadSetup-1.1.0.exe',
+      winDownload: 'Download MainPadSetup-1.2.0.exe',
       winSteps: [
-        'Run MainPadSetup-1.1.0.exe and click Install Sekarang. The wizard installs the app, creates Desktop/Start Menu shortcuts, and adds a permanent Windows Firewall rule for UDP ports 39515 & 39516 (Public & Private) so you do not need Run as Administrator every time.',
+        'Run MainPadSetup-1.2.0.exe and click Install Sekarang. The wizard installs the app, creates Desktop/Start Menu shortcuts, and adds a permanent Windows Firewall rule for UDP ports 39515 & 39516 (Public & Private) so you do not need Run as Administrator every time.',
         'If using the portable build or your phone cannot connect, open Settings in MainPad Windows and click Allow Firewall (1x Admin for UDP 39515–39516) once.',
         'When MainPad opens, check the XBOX DRIVER (VIGEMBUS) card. If not installed yet, click Install ViGEmBus to automatically download and install it.',
         'If there is no Wi-Fi router nearby, click Nyalakan Hotspot to start a Wi-Fi network named MainPad-<PCName> with its password shown.',
@@ -221,9 +221,9 @@ export const translations = {
         'Run mainpad from the terminal or app menu (add --hotspot to start a hotspot automatically via nmcli).',
       ],
       androidTitle: '3. Installing & Connecting on Android',
-      androidDownload: 'Download MainPad-1.1.0-beta.apk',
+      androidDownload: 'Download MainPad-1.2.0-beta.apk',
       androidSteps: [
-        'Install MainPad-1.1.0-beta.apk on your Android phone (Android 8.0 Oreo or newer).',
+        'Install MainPad-1.2.0-beta.apk on your Android phone (Android 8.0 Oreo or newer).',
         'Make sure your phone and PC are on the same Wi-Fi, connected to the MainPad Hotspot, or linked via USB Tethering.',
         'Open MainPad on your phone and tap Cari PC Otomatis (or enter the PC IP manually) to enter gamepad mode.',
         'Location Permission Note: If Android asks for Location / Nearby Wi-Fi permission, it is only used to detect MainPad-* hotspot names from your PC (never GPS tracking). Even if denied, the app still connects normally on the same Wi-Fi.',
