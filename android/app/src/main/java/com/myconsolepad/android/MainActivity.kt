@@ -52,10 +52,14 @@ class MainActivity : AppCompatActivity() {
     private lateinit var statusText: TextView
     private lateinit var connectedBadgeText: TextView
     private lateinit var discoveredListContainer: LinearLayout
+    private lateinit var manualIpContainer: LinearLayout
     private lateinit var ipEditText: EditText
     private lateinit var transportGroup: RadioGroup
+    private lateinit var radioWifiAuto: RadioButton
     private lateinit var radioUsb: RadioButton
+    private lateinit var radioWifiManual: RadioButton
     private lateinit var usbStatusText: TextView
+    private lateinit var usbConnectButton: Button
     private lateinit var scanButton: Button
     private lateinit var connectManualButton: Button
     private lateinit var settingsButton: Button
@@ -89,10 +93,14 @@ class MainActivity : AppCompatActivity() {
         statusText = findViewById(R.id.statusText)
         connectedBadgeText = findViewById(R.id.connectedBadgeText)
         discoveredListContainer = findViewById(R.id.discoveredListContainer)
+        manualIpContainer = findViewById(R.id.manualIpContainer)
         ipEditText = findViewById(R.id.ipEditText)
         transportGroup = findViewById(R.id.transportGroup)
+        radioWifiAuto = findViewById(R.id.radioWifiAuto)
         radioUsb = findViewById(R.id.radioUsb)
+        radioWifiManual = findViewById(R.id.radioWifiManual)
         usbStatusText = findViewById(R.id.usbStatusText)
+        usbConnectButton = findViewById(R.id.usbConnectButton)
         scanButton = findViewById(R.id.scanButton)
         connectManualButton = findViewById(R.id.connectManualButton)
         settingsButton = findViewById(R.id.settingsButton)
@@ -128,6 +136,7 @@ class MainActivity : AppCompatActivity() {
         scaleUpButton.setOnClickListener { gamepadView.adjustSelectedScale(0.1f) }
 
         scanButton.setOnClickListener { scanForServers() }
+        usbConnectButton.setOnClickListener { connectViaUsb() }
         transportGroup.setOnCheckedChangeListener { _, _ ->
             updateTransportUi()
         }
@@ -372,6 +381,7 @@ class MainActivity : AppCompatActivity() {
         statusText.text = "Menyambungkan ke $ip:$port..."
         connectManualButton.isEnabled = false
         scanButton.isEnabled = false
+        usbConnectButton.isEnabled = false
 
         val transport = if (radioUsb.isChecked) ConnectionTransport.USB else ConnectionTransport.WIFI
         val deviceName = "${Build.MANUFACTURER} ${Build.MODEL}".trim()
@@ -392,6 +402,7 @@ class MainActivity : AppCompatActivity() {
             } finally {
                 connectManualButton.isEnabled = true
                 scanButton.isEnabled = true
+                usbConnectButton.isEnabled = true
             }
         }
     }
@@ -462,7 +473,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyLanguage() {
+        radioWifiAuto.text = AppStrings.t("Wi-Fi Otomatis", "Wi-Fi Auto")
+        radioUsb.text = AppStrings.t("USB Tethering", "USB Tethering")
+        radioWifiManual.text = AppStrings.t("Wi-Fi Manual", "Wi-Fi Manual")
         scanButton.text = AppStrings.t("Cari PC Otomatis", "Find PC Auto")
+        usbConnectButton.text = AppStrings.t("Hubungkan via USB", "Connect via USB")
         connectManualButton.text = AppStrings.t("Hubungkan", "Connect")
         ipEditText.hint = AppStrings.t("IP PC (contoh: 192.168.1.10)", "PC IP (e.g. 192.168.1.10)")
         settingsButton.text = AppStrings.t("Pengaturan", "Settings")
@@ -508,26 +523,59 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateTransportUi() {
+        val isWifiAuto = radioWifiAuto.isChecked
         val isUsbMode = radioUsb.isChecked
-        scanButton.visibility = if (isUsbMode) View.GONE else View.VISIBLE
-        discoveredListContainer.visibility = if (isUsbMode) View.GONE else View.VISIBLE
+        val isWifiManual = radioWifiManual.isChecked
+
+        scanButton.visibility = if (isWifiAuto) View.VISIBLE else View.GONE
+        discoveredListContainer.visibility = if (isWifiAuto) View.VISIBLE else View.GONE
         usbStatusText.visibility = if (isUsbMode) View.VISIBLE else View.GONE
+        usbConnectButton.visibility = if (isUsbMode) View.VISIBLE else View.GONE
+        manualIpContainer.visibility = if (isWifiManual) View.VISIBLE else View.GONE
 
         if (!client.isConnected) {
-            statusText.text = if (isUsbMode) {
-                AppStrings.t(
-                    "Mode USB Tethering: masukkan IP PC (atau 192.168.42.x) lalu ketuk Hubungkan.",
-                    "USB Tethering mode: enter PC IP and tap Connect."
+            statusText.text = when {
+                isUsbMode -> AppStrings.t(
+                    "Mode USB Tethering: sambungkan kabel USB & aktifkan USB Tethering.",
+                    "USB Tethering mode: plug USB cable & enable USB Tethering."
                 )
-            } else {
-                AppStrings.t(
-                    "Pilih PC di jaringan yang sama atau masukkan IP manual.",
-                    "Choose a PC on the same network or enter IP manually."
+                isWifiManual -> AppStrings.t(
+                    "Mode Wi-Fi Manual: masukkan IP PC lalu ketuk Hubungkan.",
+                    "Manual Wi-Fi mode: enter PC IP and tap Connect."
+                )
+                else -> AppStrings.t(
+                    "Mode Wi-Fi Otomatis: ketuk Cari PC Otomatis di jaringan yang sama.",
+                    "Auto Wi-Fi mode: tap Find PC Auto on the same network."
                 )
             }
         }
         if (isUsbMode) {
             updateUsbStatusUi()
+        }
+    }
+
+    private fun connectViaUsb() {
+        usbConnectButton.isEnabled = false
+        statusText.text = AppStrings.t(
+            "Mencari PC MainPad melalui USB...",
+            "Searching for MainPad PC over USB..."
+        )
+        lifecycleScope.launch {
+            val servers = try {
+                client.discoverServers(extraTargets = listOf("127.0.0.1"))
+            } catch (_: Exception) {
+                emptyList()
+            }
+            usbConnectButton.isEnabled = true
+            if (servers.isEmpty()) {
+                statusText.text = AppStrings.t(
+                    "PC tidak terdeteksi lewat USB. Pastikan USB Tethering aktif dan Firewall PC terbuka.",
+                    "PC not found over USB. Ensure USB Tethering is on and PC Firewall is open."
+                )
+                return@launch
+            }
+            val target = servers.first()
+            connectToServer(target.ipAddress, target.port)
         }
     }
 
